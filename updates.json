@@ -1,0 +1,34 @@
+{
+  "ultimaAtualizacao": "2026-12-21",
+  "avisoSemana": "Foco no Duelo da Aliança (VS). Evitem ataques a alianças com pacto de não agressão (NAP) no Reino #109. Cerco à Capital na sexta-feira!",
+  "dicasDiarias": [
+    "Segunda (Intel): foque em missões de Intel e Beast Cores.",
+    "Terça (Expansão): use aceleradores de construção e abra carroças.",
+    "Quarta (Pesquisa): priorize pesquisas em Duelo da Aliança e Soldados.",
+    "Quinta (Herói): guarde fragmentos UR e bilhetes de recrutamento para hoje.",
+    "Sexta (Treino): treine tropas e prepare-se para o Cerco à Capital.",
+    "Sábado (Invasão): mantenha o Hospital limpo e use Escudo de Paz se ficar offline."
+  ],
+  "faq": [
+    {
+      "categoria": "Duelo VS",
+      "pergunta": "Quando devo usar aceleradores de construção?",
+      "resposta": "Priorize terça-feira (Dia de Expansão do Castelo) para somar pontos máximos no Duelo da Aliança."
+    },
+    {
+      "categoria": "Heróis",
+      "pergunta": "Quando usar fragmentos UR e EXP de herói?",
+      "resposta": "Guarde sempre para quinta-feira (Desenvolvimento de Herói)."
+    },
+    {
+      "categoria": "Combate & Proteção",
+      "pergunta": "Posso saquear castelos aos domingos?",
+      "resposta": "Sim, não há trava no jogo. Apenas respeite o NAP do Reino #109 e pare quando o Alerta de Saque amarelo reduzir o rendimento para 15%."
+    },
+    {
+      "categoria": "Combate & Proteção",
+      "pergunta": "Consigo saquear outro reino?",
+      "resposta": "Apenas durante as janelas oficiais de guerra entre servidores (Duelo de Reinos / KvK). Fora do evento, apenas dentro do Reino #109."
+    }
+  ]
+}

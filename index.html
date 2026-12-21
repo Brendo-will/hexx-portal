@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[HEXX]GODSLAYERS — Portal do Clã | Reino #109</title>
+  <style>
+    :root {
+      --bg: #0b0b0e;
+      --bg-elevated: #141419;
+      --card: #1a1a21;
+      --card-hover: #22222b;
+      --border: #2e2a24;
+      --gold: #f5b942;
+      --gold-dark: #c98a1d;
+      --gold-soft: rgba(245, 185, 66, 0.14);
+      --crimson: #dc2626;
+      --crimson-soft: rgba(220, 38, 38, 0.16);
+      --text: #f3f1ec;
+      --muted: #a6a095;
+      --success: #22c55e;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top, #1f1414 0%, var(--bg) 42%);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+
+    /* Header */
+    .hero {
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(185, 28, 28, 0.16) 0%, rgba(11, 11, 14, 0.96) 100%);
+      padding: 20px 16px 18px;
+    }
+    .hero-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .logo-frame {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      padding: 2px;
+      background: linear-gradient(135deg, var(--gold), var(--crimson), var(--gold-dark));
+      flex-shrink: 0;
+      box-shadow: 0 0 22px rgba(245, 185, 66, 0.25);
+    }
+    .logo-frame img, .logo-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      object-fit: cover;
+      background: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-title h1 {
+      font-size: 1.4rem;
+      letter-spacing: 0.4px;
+      color: var(--gold);
+    }
+    .hero-title p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .badge-row {
+      margin-left: auto;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+    }
+    .badge.gold { border-color: rgba(245, 185, 66, 0.5); color: var(--gold); background: var(--gold-soft); }
+
+    /* Sticky Nav */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 11, 14, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      padding: 10px 16px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    nav::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+    .tab-btn:hover { color: var(--text); background: var(--card); }
+    .tab-btn.active {
+      color: #0b0b0e;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      border-color: var(--gold);
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 980px;
+      margin: 22px auto 0;
+      padding: 0 16px;
+    }
+    .tab-panel { display: none; animation: fadeIn 0.22s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      font-size: 1.08rem;
+      color: var(--gold);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card h3 {
+      font-size: 0.96rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .muted { color: var(--muted); font-size: 0.88rem; }
+
+    .alert-banner {
+      border-left: 4px solid var(--crimson);
+      background: linear-gradient(90deg, var(--crimson-soft), var(--card) 55%);
+    }
+    .today-banner {
+      border: 1px solid rgba(245, 185, 66, 0.5);
+      background: linear-gradient(135deg, rgba(245, 185, 66, 0.14), var(--card) 60%);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    /* Calendar Cards */
+    .day-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      position: relative;
+      transition: 0.2s;
+    }
+    .day-card.today {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px var(--gold), 0 8px 24px rgba(245, 185, 66, 0.14);
+      background: linear-gradient(180deg, rgba(245, 185, 66, 0.1), var(--bg-elevated));
+    }
+    .day-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .day-name { font-weight: 700; color: var(--gold); font-size: 0.95rem; }
+    .day-pts {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .day-card.today .day-pts { background: var(--gold); color: #0b0b0e; }
+
+    /* Accordion */
+    details.guide {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    details.guide summary {
+      padding: 14px 16px;
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text);
+    }
+    details.guide summary::-webkit-details-marker { display: none; }
+    details.guide summary::after { content: "+"; color: var(--gold); font-size: 1.2rem; font-weight: 400; }
+    details.guide[open] summary::after { content: "−"; }
+    details.guide[open] summary { border-bottom: 1px solid var(--border); color: var(--gold); }
+    .guide-body { padding: 14px 16px; color: #ddd8ce; font-size: 0.92rem; }
+    .guide-body ul { padding-left: 18px; margin-top: 6px; }
+    .guide-body li { margin-bottom: 6px; }
+
+    /* Checklist */
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      margin-bottom: 8px;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .check-item:hover { border-color: var(--border); }
+    .check-item input { accent-color: var(--gold); width: 17px; height: 17px; cursor: pointer; }
+    .check-item.done span { text-decoration: line-through; color: var(--muted); }
+
+    /* FAQ Search & Filters */
+    .search-box {
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 12px 42px 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--gold); }
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: none;
+      padding: 2px 6px;
+    }
+    .filter-row, .quick-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--muted);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .pill:hover { color: var(--text); border-color: var(--gold-dark); }
+    .pill.active { background: var(--gold-soft); color: var(--gold); border-color: var(--gold); font-weight: 600; }
+
+    .faq-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .faq-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .faq-cat {
+      font-size: 0.72rem;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .faq-q { font-weight: 700; font-size: 0.96rem; color: var(--text); }
+    .faq-a { color: #d8d3c8; font-size: 0.9rem; margin-bottom: 10px; }
+    .copy-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .copy-btn:hover { color: var(--gold); border-color: var(--gold); }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+
+    /* Footer & Toast */
+    footer {
+      max-width: 980px;
+      margin: 28px auto 0;
+      padding: 0 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--gold);
+      color: #0b0b0e;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s;
+      z-index: 50;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 600px) {
+      .badge-row { margin-left: 0; width: 100%; }
+      .hero-title h1 { font-size: 1.22rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="logo-frame">
+        <img src="logo-hexx.jpg" alt="Logo HEXX" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div class="logo-fallback" style="display:none;">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#f5b942" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 18h18l-2-10-4 4-3-6-3 6-4-4-2 10z"/>
+          </svg>
+        </div>
+      </div>
+      <div class="hero-title">
+        <h1>[HEXX]GODSLAYERS</h1>
+        <p>Portal Oficial da Aliança · Top Lords · Reino #109</p>
+      </div>
+      <div class="badge-row">
+        <span class="badge gold" id="today-badge">Carregando dia...</span>
+        <span class="badge">Atualizado: <span id="last-update">2026-12-21</span></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-wrap">
+    <nav>
+      <button class="tab-btn active" data-tab="inicio">Início</button>
+      <button class="tab-btn" data-tab="calendario">Calendário VS</button>
+      <button class="tab-btn" data-tab="guias">Guias</button>
+      <button class="tab-btn" data-tab="regras">Regras</button>
+      <button class="tab-btn" data-tab="faq">Assistente / FAQ</button>
+    </nav>
+  </div>
+
+  <main>
+    <!-- ABA INÍCIO -->
+    <section id="inicio" class="tab-panel active">
+      <div class="card alert-banner">
+        <h2>Aviso da Semana</h2>
+        <p id="weekly-notice">Foco no Duelo da Aliança (VS). Evitem ataques a alianças com pacto de não agressão (NAP) no Reino #109. Cerco à Capital na sexta-feira!</p>
+      </div>
+
+      <div class="card today-banner">
+        <h2>Resumo de Hoje (<span id="today-name-title">—</span>)</h2>
+        <p id="today-summary" style="font-size:0.96rem; margin-bottom:6px;"></p>
+        <p class="muted" id="today-boss"></p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Dicas Rápidas da Semana</h2>
+          <ul id="daily-tips-list" style="padding-left:18px; color:#ddd8ce; font-size:0.9rem;"></ul>
+        </div>
+
+        <div class="card">
+          <h2>Checklist Antes de Ficar Offline</h2>
+          <p class="muted" style="margin-bottom:10px;">Salvo automaticamente no seu navegador.</p>
+          <div id="offline-checklist"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA CALENDÁRIO VS -->
+    <section id="calendario" class="tab-panel">
+      <div class="card">
+        <h2>Ciclo do Duelo da Aliança (VS)</h2>
+        <p class="muted" style="margin-bottom:14px;">O dia atual fica destacado em dourado. Os pontos seguem o formato padrão (1 pt na segunda, 2 pts de terça a sexta e 4 pts no sábado).</p>
+        <div class="grid-3" id="calendar-grid"></div>
+      </div>
+    </section>
+
+    <!-- ABA GUIAS -->
+    <section id="guias" class="tab-panel">
+      <div class="card">
+        <h2>Guias Gerais de Evolução</h2>
+
+        <details class="guide" open>
+          <summary>Ordem de Prioridade de Edifícios</summary>
+          <div class="guide-body">
+            <ul>
+              <li><strong>1. Salão Real (Castelo):</strong> libera novos níveis de herói, marcha e tropas.</li>
+              <li><strong>2. Torre do Estudioso:</strong> pré-requisito frequente do Salão Real e base para pesquisas.</li>
+              <li><strong>3. Quartéis e Hospital:</strong> essenciais para tropas mais fortes e proteção contra perdas.</li>
+              <li><strong>Dica:</strong> evite subir todos os edifícios por igual; priorize sempre os requisitos do próximo nível do Castelo.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="guide">
+          <summary>Formação de Equipes e Sinergia de Facção</summary>
+          <div class="guide-body">
+            <ul>
+              <li><strong>Foque em 1 esquadrão principal:</strong> concentre EXP, fragmentos e equipamentos nos 5 titulares antes de investir na Equipa 2 ou 3.</li>
+              <li><strong>Bônus de Facção:</strong> combinar heróis da mesma facção (Tribo/Urso, Legião/Leão ou Patrulheiro/Águia) fortalece toda a marcha.</li>
+              <li><strong>Posicionamento:</strong> heróis com ícone de <strong>Escudo (Tanques)</strong> vão na linha de frente; heróis de <strong>Espada/Arco (Dano)</strong> e <strong>Cruz (Cura/Suporte)</strong> ficam na linha de trás.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="guide">
+          <summary>Estratégia de Saque e Alerta de Saque</summary>
+          <div class="guide-body">
+            <ul>
+              <li>Quando o ícone de <strong>Alerta de Saque</strong> (amarelo) aparecer abaixo do seu poder, o rendimento de saque cai para cerca de 15%.</li>
+              <li>Ao atingir esse limite diário, pare de atacar castelos e redirecione as marchas para coletas no mapa até o próximo reset.</li>
+              <li>Mantenha o <strong>Escudo de Paz</strong> ativo enquanto estiver acumulando grandes quantidades de comida e madeira.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="guide">
+          <summary>Pesquisas Recomendadas na Academia</summary>
+          <div class="guide-body">
+            <ul>
+              <li><strong>Duelo da Aliança:</strong> acelera a abertura de baús e pontos diários do VS.</li>
+              <li><strong>Soldados:</strong> aumenta diretamente a força das tropas em combate.</li>
+              <li><strong>Economia:</strong> útil para bônus rápidos de coleta e construção quando sobrar fila.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ABA REGRAS -->
+    <section id="regras" class="tab-panel">
+      <div class="card">
+        <h2>Regras do Clã & Convivência no Reino #109</h2>
+        <div class="grid-2">
+          <div class="day-card">
+            <h3 style="color:var(--gold); margin-bottom:6px;">Respeito ao NAP</h3>
+            <p class="muted">Não ataque nem saqueie jogadores de alianças protegidas pelo acordo de não agressão (NAP) do Reino #109. Em dúvida, pergunte no chat antes de marchar.</p>
+          </div>
+          <div class="day-card">
+            <h3 style="color:var(--gold); margin-bottom:6px;">Participação no VS</h3>
+            <p class="muted">Guarde aceleradores e itens para o dia correto do Duelo da Aliança. Sempre peça e clique em <strong>Ajuda da Aliança</strong> antes de acelerar obras ou pesquisas.</p>
+          </div>
+          <div class="day-card">
+            <h3 style="color:var(--gold); margin-bottom:6px;">Hospital e Escudo</h3>
+            <p class="muted">Antes de eventos de guerra (Cerco à Capital na sexta ou Invasão no sábado), esvazie o Hospital. Vai ficar offline com recursos sobrando? Ative o Escudo de Paz.</p>
+          </div>
+          <div class="day-card">
+            <h3 style="color:var(--gold); margin-bottom:6px;">Comunicação</h3>
+            <p class="muted">Fique atento aos avisos da liderança (R4/R5) no chat da aliança sobre horários de chefe, rallys e defesas de território.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA ASSISTENTE / FAQ -->
+    <section id="faq" class="tab-panel">
+      <div class="card">
+        <h2>Assistente / FAQ do Clã</h2>
+        <p class="muted" style="margin-bottom:12px;">Pesquise uma dúvida ou filtre por categoria. Use o botão <strong>Copiar resposta</strong> para colar no chat do jogo.</p>
+
+        <div class="search-box">
+          <input type="text" id="faq-search" placeholder="Ex.: aceleradores, saque, gemas, outro reino, trocar de aliança..." />
+          <button class="clear-btn" id="faq-clear" title="Limpar busca">×</button>
+        </div>
+
+        <div class="filter-row" id="faq-filters"></div>
+
+        <div class="quick-row">
+          <button class="pill" data-quick="saque">Saques</button>
+          <button class="pill" data-quick="outro reino">Outro reino</button>
+          <button class="pill" data-quick="gemas">Gemas</button>
+          <button class="pill" data-quick="trocar de aliança">Trocar de aliança</button>
+          <button class="pill" data-quick="erros">Erros de iniciante</button>
+        </div>
+
+        <div id="faq-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Portal comunitário [HEXX]GODSLAYERS · Reino #109 · Feito para consulta rápida no celular.
+  </footer>
+
+  <div id="toast">Resposta copiada!</div>
+
+  <script>
+    const DEFAULT_DATA = {
+      ultimaAtualizacao: "2026-12-21",
+      avisoSemana: "Foco no Duelo da Aliança (VS). Evitem ataques a alianças com pacto de não agressão (NAP) no Reino #109. Cerco à Capital na sexta-feira!",
+      dicasDiarias: [
+        "Segunda (Intel): foque em missões de Intel e Beast Cores.",
+        "Terça (Expansão): use aceleradores de construção e abra carroças.",
+        "Quarta (Pesquisa): priorize pesquisas em Duelo da Aliança e Soldados.",
+        "Quinta (Herói): guarde fragmentos UR e bilhetes de recrutamento para hoje.",
+        "Sexta (Treino): treine tropas e prepare-se para o Cerco à Capital.",
+        "Sábado (Invasão): mantenha o Hospital limpo e use Escudo de Paz se ficar offline."
+      ],
+      calendario: [
+        { diaIdx: 1, nome: "Segunda", pts: "1 pt", tema: "Intel / Treino de Intel", foco: "Missões de Intel, energia (stamina) e itens de fera (Beast Cores).", boss: "Tusk Berserker" },
+        { diaIdx: 2, nome: "Terça", pts: "2 pts", tema: "Expansão do Castelo", foco: "Aceleradores de construção, melhorias de edifícios, carroças e recompensas (bounty).", boss: "Tusk Boarlord" },
+        { diaIdx: 3, nome: "Quarta", pts: "2 pts", tema: "Pesquisa Tecnológica", foco: "Aceleradores de pesquisa e Medalhas de Honra.", boss: "Tusk Butcher" },
+        { diaIdx: 4, nome: "Quinta", pts: "2 pts", tema: "Desenvolvimento de Herói", foco: "Fragmentos de herói (UR/SSR), bilhetes de recrutamento e Medalhas de Habilidade.", boss: "Tusk Berserker" },
+        { diaIdx: 5, nome: "Sexta", pts: "2 pts", tema: "Treinamento de Soldados", foco: "Filas e aceleradores de treino + Cerco à Capital (dentro do reino).", boss: "Tusk Boarlord" },
+        { diaIdx: 6, nome: "Sábado", pts: "4 pts", tema: "Eliminação / Invasão", foco: "Combate entre reinos (KvK), abates e qualquer acelerador.", boss: "Sem chefe fixo / Guerra" }
+      ],
+      faq: [
+        { categoria: "Duelo VS", pergunta: "Quais os requisitos para participar do Duelo da Aliança (VS)?", resposta: "Em geral, é necessário ter Castelo Nv. 11 ou superior, estar em uma aliança com pelo menos 20 membros e a aliança ficar entre as Top 32 de poder no reino no pareamento de domingo." },
+        { categoria: "Duelo VS", pergunta: "O que acontece se eu trocar de aliança durante o Duelo?", resposta: "Quem sai perde as recompensas da semana, e quem entra em uma nova aliança fica geralmente 1 dia sem somar pontos para o novo grupo." },
+        { categoria: "Duelo VS", pergunta: "Quando devo usar aceleradores de construção?", resposta: "Priorize terça-feira (Dia de Expansão do Castelo) para somar pontos máximos no Duelo da Aliança e abrir mais baús." },
+        { categoria: "Duelo VS", pergunta: "O que guardar para cada dia do VS?", resposta: "Segunda: Intel e Beast Cores. Terça: carroças, decorações, bounties e aceleradores de obra. Quarta: pesquisa e Medalhas de Honra. Quinta: fragmentos, recrutamentos e Medalhas de Habilidade. Sexta: treino de tropas. Sábado: abates e qualquer acelerador." },
+        { categoria: "Heróis", pergunta: "Quando usar fragmentos UR e EXP de herói?", resposta: "Guarde sempre para quinta-feira (Desenvolvimento de Herói) para pontuar no Duelo da Aliança." },
+        { categoria: "Heróis", pergunta: "Como posicionar os heróis na marcha?", resposta: "Heróis com ícone de Escudo (Tanques) ficam na linha de frente para absorver dano. Heróis de Espada/Arco (Dano) e Cruz (Cura/Suporte) ficam protegidos atrás." },
+        { categoria: "Heróis", pergunta: "Vale a pena upar vários heróis ao mesmo tempo?", resposta: "Não. Concentre EXP, fragmentos e equipamentos nos 5 titulares da sua Equipa 1 até ela ficar bem sólida antes de investir nos demais esquadrões." },
+        { categoria: "Economia & Gemas", pergunta: "Como gastar gemas com inteligência?", resposta: "Antes de gastar, verifique se o item acelera seu próximo Castelo, se pontua em um evento ativo e se não pode ser obtido grátis. Em pacotes pagos, o bônus de 2x costuma valer apenas na primeira compra de cada faixa." },
+        { categoria: "Economia & Gemas", pergunta: "Por que devo deixar baús de escolha fechados na mochila?", resposta: "Recursos dentro de caixas fechadas não podem ser saqueados. Só abra o que precisar na hora de iniciar uma obra ou pesquisa." },
+        { categoria: "Combate & Proteção", pergunta: "Posso saquear castelos aos domingos?", resposta: "Sim, não há trava no jogo. Apenas respeite o NAP do Reino #109 e pare quando o Alerta de Saque amarelo reduzir o rendimento para ~15%." },
+        { categoria: "Combate & Proteção", pergunta: "Consigo saquear outro reino?", resposta: "Apenas durante as janelas oficiais de guerra entre servidores (Duelo de Reinos / KvK). Fora do evento, você só ataca castelos dentro do Reino #109." },
+        { categoria: "Combate & Proteção", pergunta: "Para que serve o Retorno de Item?", resposta: "Permite reverter recursos soltos de volta para caixas fechadas no inventário (com limite mensal e prazo curto após a abertura), protegendo-os contra saques." },
+        { categoria: "Iniciantes", pergunta: "Quais os erros mais comuns de iniciantes?", resposta: "Espalhar EXP em muitos heróis, subir todos os edifícios por igual, gastar gemas fora de eventos e esquecer de clicar em Ajuda da Aliança antes de usar aceleradores." },
+        { categoria: "Iniciantes", pergunta: "Como me proteger melhor quando ficar offline?", resposta: "Esvazie o Hospital, mande tropas sobrando para coleta segura, mantenha recursos extras em caixas fechadas e ative o Escudo de Paz se estiver acumulando para um upgrade grande." }
+      ]
+    };
+
+    const CHECKLIST_ITEMS = [
+      { id: "escudo", label: "Escudo de Paz ativo (se estiver acumulando recursos)" },
+      { id: "hospital", label: "Hospital limpo / sem tropas feridas" },
+      { id: "coleta", label: "Marchas enviadas para coleta ou protegidas" },
+      { id: "ajuda", label: "Ajuda da Aliança clicada antes de acelerar obras" },
+      { id: "bau", label: "Baús de escolha mantidos fechados na mochila" }
+    ];
+
+    let state = { ...DEFAULT_DATA };
+    let activeCategory = "Todos";
+    let searchQuery = "";
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 1800);
+    }
+
+    const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, character => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[character]);
+    const normalize = value => String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    function mergeFAQ(updates) {
+      const items = new Map(DEFAULT_DATA.faq.map(item => [normalize(item.pergunta), item]));
+      if (Array.isArray(updates)) updates.forEach(item => {
+        if (item && typeof item.pergunta === "string" && typeof item.resposta === "string") {
+          items.set(normalize(item.pergunta), item);
+        }
+      });
+      return [...items.values()];
+    }
+
+    function renderBase() {
+      document.getElementById("last-update").textContent = state.ultimaAtualizacao || "—";
+      document.getElementById("weekly-notice").textContent = state.avisoSemana || "";
+
+      const tipsEl = document.getElementById("daily-tips-list");
+      tipsEl.innerHTML = (state.dicasDiarias || []).map(d => `<li style="margin-bottom:6px;">${escapeHTML(d)}</li>`).join("");
+
+      const jsDay = new Date().getDay(); // 0=Dom, 1=Seg...6=Sab
+      const cal = state.calendario || DEFAULT_DATA.calendario;
+      const todayItem = cal.find(c => c.diaIdx === jsDay);
+
+      if (todayItem) {
+        document.getElementById("today-badge").textContent = `Hoje: ${todayItem.nome} · ${todayItem.tema}`;
+        document.getElementById("today-name-title").textContent = `${todayItem.nome} — ${todayItem.tema}`;
+        document.getElementById("today-summary").textContent = `Foco: ${todayItem.foco}`;
+        document.getElementById("today-boss").textContent = `Chefe Procurado: ${todayItem.boss} · Valor no VS: ${todayItem.pts}`;
+      } else {
+        document.getElementById("today-badge").textContent = "Hoje: Domingo · Preparação";
+        document.getElementById("today-name-title").textContent = "Domingo — Descanso e Pareamento";
+        document.getElementById("today-summary").textContent = "Dia de organizar recursos, respeitar o NAP, fazer coletas e aguardar o pareamento semanal do Duelo da Aliança.";
+        document.getElementById("today-boss").textContent = "Dica: guarde aceleradores para a virada da semana.";
+      }
+
+      const calGrid = document.getElementById("calendar-grid");
+      calGrid.innerHTML = cal.map(c => `
+        <div class="day-card ${c.diaIdx === jsDay ? "today" : ""}">
+          <div class="day-head">
+            <span class="day-name">${escapeHTML(c.nome)}</span>
+            <span class="day-pts">${c.diaIdx === jsDay ? "HOJE · " : ""}${escapeHTML(c.pts)}</span>
+          </div>
+          <h3>${escapeHTML(c.tema)}</h3>
+          <p class="muted" style="margin-bottom:6px;">${escapeHTML(c.foco)}</p>
+          <p style="font-size:0.78rem; color:var(--gold);">Chefe: ${escapeHTML(c.boss)}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderChecklist() {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem("hexx_checklist") || "{}") || {}; } catch {}
+      const wrap = document.getElementById("offline-checklist");
+      wrap.innerHTML = CHECKLIST_ITEMS.map(item => `
+        <label class="check-item ${saved[item.id] ? "done" : ""}">
+          <input type="checkbox" data-id="${item.id}" ${saved[item.id] ? "checked" : ""} />
+          <span>${item.label}</span>
+        </label>
+      `).join("");
+
+      wrap.querySelectorAll("input").forEach(inp => {
+        inp.addEventListener("change", () => {
+          saved[inp.dataset.id] = inp.checked;
+          try { localStorage.setItem("hexx_checklist", JSON.stringify(saved)); } catch {}
+          inp.closest(".check-item").classList.toggle("done", inp.checked);
+        });
+      });
+    }
+
+    function renderFilters() {
+      const cats = ["Todos", ...new Set((state.faq || []).map(f => f.categoria || "Geral"))];
+      const wrap = document.getElementById("faq-filters");
+      wrap.innerHTML = cats.map(c => `
+        <button class="pill ${c === activeCategory ? "active" : ""}" data-cat="${escapeHTML(c)}">${escapeHTML(c)}</button>
+      `).join("");
+      wrap.querySelectorAll(".pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          renderFilters();
+          renderFAQ();
+        });
+      });
+    }
+
+    function renderFAQ() {
+      const q = normalize(searchQuery);
+      const filtered = (state.faq || []).filter(item => {
+        const matchCat = activeCategory === "Todos" || (item.categoria || "Geral") === activeCategory;
+        const matchText = !q ||
+          normalize(item.pergunta).includes(q) ||
+          normalize(item.resposta).includes(q) ||
+          normalize(item.categoria).includes(q);
+        return matchCat && matchText;
+      });
+
+      const list = document.getElementById("faq-list");
+      if (!filtered.length) {
+        list.innerHTML = `<div class="empty-state">Nenhuma resposta encontrada para "<strong>${escapeHTML(searchQuery)}</strong>". Tente outra palavra ou limpe os filtros.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map((item, idx) => `
+        <div class="faq-item">
+          <div class="faq-top">
+            <div class="faq-q">${escapeHTML(item.pergunta)}</div>
+            <span class="faq-cat">${escapeHTML(item.categoria || "Geral")}</span>
+          </div>
+          <div class="faq-a">${escapeHTML(item.resposta)}</div>
+          <button class="copy-btn" data-idx="${idx}">Copiar resposta</button>
+        </div>
+      `).join("");
+
+      list.querySelectorAll(".copy-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = filtered[btn.dataset.idx];
+          const text = `${item.pergunta}\n${item.resposta}`;
+          navigator.clipboard?.writeText(text).then(() => showToast("Resposta copiada!")).catch(() => showToast("Não foi possível copiar."));
+        });
+      });
+    }
+
+    const searchInput = document.getElementById("faq-search");
+    const clearBtn = document.getElementById("faq-clear");
+    searchInput.addEventListener("input", () => {
+      searchQuery = searchInput.value;
+      clearBtn.style.display = searchQuery ? "block" : "none";
+      renderFAQ();
+    });
+    clearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      searchQuery = "";
+      clearBtn.style.display = "none";
+      renderFAQ();
+      searchInput.focus();
+    });
+
+    document.querySelectorAll("[data-quick]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeCategory = "Todos";
+        searchQuery = btn.dataset.quick;
+        searchInput.value = searchQuery;
+        clearBtn.style.display = "block";
+        renderFilters();
+        renderFAQ();
+      });
+    });
+
+    // Optional updates.json loader
+    fetch("updates.json", { cache: "no-store" })
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (data) {
+          state = {
+            ...DEFAULT_DATA,
+            ...data,
+            calendario: data.calendario?.length ? data.calendario : DEFAULT_DATA.calendario,
+            faq: mergeFAQ(data.faq)
+          };
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        renderBase();
+        renderChecklist();
+        renderFilters();
+        renderFAQ();
+      });
+  </script>
+</body>
+</html>
