@@ -13,3 +13,8 @@ Edite apenas o arquivo `updates.json` para atualizar avisos, dicas e perguntas d
 
 ## Teste local
 Execute `python3 -m http.server 8000` na pasta do projeto e acesse http://localhost:8000 para testar o carregamento do JSON.
+
+## Idiomas (PT / EN)
+O botão **PT | EN** no cabeçalho troca o idioma e guarda a escolha no navegador. Os textos fixos e os dados-base (calendário, FAQ, dicas, checklists) já estão nos dois idiomas dentro do `index.html`.
+
+Para o conteúdo semanal em inglês, use a chave `en` do `updates.json`, com as mesmas chaves do bloco principal (`avisoSemana`, `dicasDiarias`, `faq`, `calendario`, `conselho`). Se faltar, o modo inglês mostra o texto em português para `avisoSemana` e `dicasDiarias`, e o conteúdo-base em inglês para o resto.

@@ -31,5 +31,38 @@
       "resposta": "Apenas durante as janelas oficiais de guerra entre servidores (Duelo de Reinos / KvK). Fora do evento, apenas dentro do Reino #109."
     }
   ],
-  "conselho": []
+  "conselho": [],
+  "en": {
+    "avisoSemana": "Focus on the Alliance Duel (VS). Avoid attacking alliances with a non-aggression pact (NAP) in Kingdom #109. Capital Siege on Friday!",
+    "dicasDiarias": [
+      "Monday (Intel): focus on Intel missions and Beast Cores.",
+      "Tuesday (Expansion): use construction speedups and open wagons.",
+      "Wednesday (Research): prioritize research for Alliance Duel and Soldiers.",
+      "Thursday (Hero): save UR shards and recruitment tickets for today.",
+      "Friday (Training): train troops and get ready for Capital Siege.",
+      "Saturday (Invasion): keep the Hospital clear and use a Peace Shield if you go offline."
+    ],
+    "faq": [
+      {
+        "categoria": "VS Duel",
+        "pergunta": "When should I use construction speedups?",
+        "resposta": "Prioritize Tuesday (Castle Expansion Day) to score maximum points in the Alliance Duel."
+      },
+      {
+        "categoria": "Heroes",
+        "pergunta": "When should I use UR shards and hero EXP?",
+        "resposta": "Always save them for Thursday (Hero Development)."
+      },
+      {
+        "categoria": "Combat & Protection",
+        "pergunta": "Can I raid castles on Sundays?",
+        "resposta": "Yes, there is no lock in the game. Just respect Kingdom #109's NAP and stop when the yellow Raid Alert cuts yield to about 15%."
+      },
+      {
+        "categoria": "Combat & Protection",
+        "pergunta": "Can I raid another kingdom?",
+        "resposta": "Only during the official cross-server war windows (Kingdom Duel / KvK). Outside the event, only inside Kingdom #109."
+      }
+    ]
+  }
 }

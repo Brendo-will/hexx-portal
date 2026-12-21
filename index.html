@@ -413,6 +413,8 @@
     .tbl td.up { color: var(--gold); font-weight: 700; white-space: nowrap; }
     .stat strong { display: block; color: var(--gold); font-size: 1.25rem; }
     .stat span { color: var(--muted); font-size: 0.8rem; }
+    .lang-btn { cursor: pointer; font: inherit; font-size: 0.78rem; font-weight: 700; }
+    .lang-btn.active { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #0b0b0e; border-color: var(--gold); }
     .progress { height: 6px; border-radius: 99px; background: var(--border); overflow: hidden; margin: 6px 0 12px; }
     .progress > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--gold-dark), var(--gold)); transition: width 0.25s; }
   </style>
@@ -434,8 +436,10 @@
         <p>Guia para novos jogadores · Reino #109</p>
       </div>
       <div class="badge-row">
-        <span class="badge gold" id="today-badge">Carregando dia...</span>
-        <span class="badge">Atualizado: <span id="last-update">2026-12-21</span></span>
+        <button class="badge lang-btn" data-lang="pt" aria-label="Português">PT</button>
+        <button class="badge lang-btn" data-lang="en" aria-label="English">EN</button>
+        <span class="badge gold" id="today-badge" data-dyn>Carregando dia...</span>
+        <span class="badge">Atualizado: <span id="last-update" data-dyn>2026-12-21</span></span>
       </div>
     </div>
   </header>
@@ -479,7 +483,7 @@
         <h2>Sua primeira semana</h2>
         <p class="muted">Marque o que já fez. O progresso fica salvo no seu navegador.</p>
         <div class="progress"><i id="novato-bar"></i></div>
-        <div id="novato-checklist"></div>
+        <div id="novato-checklist" data-dyn></div>
       </div>
 
       <div class="card">
@@ -498,25 +502,25 @@
     <section id="inicio" class="tab-panel">
       <div class="card alert-banner">
         <h2>Aviso da Semana</h2>
-        <p id="weekly-notice">Foco no Duelo da Aliança (VS). Evitem ataques a alianças com pacto de não agressão (NAP) no Reino #109. Cerco à Capital na sexta-feira!</p>
+        <p id="weekly-notice" data-dyn>Foco no Duelo da Aliança (VS). Evitem ataques a alianças com pacto de não agressão (NAP) no Reino #109. Cerco à Capital na sexta-feira!</p>
       </div>
 
       <div class="card today-banner">
-        <h2>Resumo de Hoje (<span id="today-name-title">—</span>)</h2>
-        <p id="today-summary" style="font-size:0.96rem; margin-bottom:6px;"></p>
-        <p class="muted" id="today-boss"></p>
+        <h2>Resumo de Hoje (<span id="today-name-title" data-dyn>—</span>)</h2>
+        <p id="today-summary" data-dyn style="font-size:0.96rem; margin-bottom:6px;"></p>
+        <p class="muted" id="today-boss" data-dyn></p>
       </div>
 
       <div class="grid-2">
         <div class="card">
           <h2>Dicas Rápidas da Semana</h2>
-          <ul id="daily-tips-list" style="padding-left:18px; color:#ddd8ce; font-size:0.9rem;"></ul>
+          <ul id="daily-tips-list" data-dyn style="padding-left:18px; color:#ddd8ce; font-size:0.9rem;"></ul>
         </div>
 
         <div class="card">
           <h2>Checklist Antes de Ficar Offline</h2>
           <p class="muted" style="margin-bottom:10px;">Salvo automaticamente no seu navegador.</p>
-          <div id="offline-checklist"></div>
+          <div id="offline-checklist" data-dyn></div>
         </div>
       </div>
     </section>
@@ -526,7 +530,7 @@
       <div class="card">
         <h2>Duelo da Aliança (VS): o que fazer em cada dia</h2>
         <p class="muted" style="margin-bottom:14px;">O dia atual fica destacado em dourado. Os pontos seguem o formato padrão (1 pt na segunda, 2 pts de terça a sexta e 4 pts no sábado).</p>
-        <div class="grid-3" id="calendar-grid"></div>
+        <div class="grid-3" id="calendar-grid" data-dyn></div>
       </div>
     </section>
 
@@ -665,9 +669,9 @@
         <h2>Tabela de upgrades</h2>
         <p class="muted" style="margin-bottom:10px;">Madeira e comida têm o mesmo valor (cada). Tempo em dias, sem bônus.</p>
         <div style="overflow-x:auto;">
-          <table class="tbl" id="castle-table"></table>
+          <table class="tbl" id="castle-table" data-dyn></table>
         </div>
-        <div class="grid-3" id="castle-totals" style="margin-top:14px;"></div>
+        <div class="grid-3" id="castle-totals" data-dyn style="margin-top:14px;"></div>
         <p class="note">Fonte: guias de comunidade que usam dados de jogadores. Os pontos 20→21, 25→26 e 29→30 batem entre duas fontes. Confira o custo exato no painel de upgrade do seu jogo.</p>
       </div>
 
@@ -729,7 +733,7 @@
     <section id="cla" class="tab-panel">
       <div class="card" id="council-card" style="display:none;">
         <h2>O Conselho</h2>
-        <div class="council" id="council-list"></div>
+        <div class="council" id="council-list" data-dyn></div>
       </div>
 
       <div class="card">
@@ -785,17 +789,17 @@
           <button class="clear-btn" id="faq-clear" title="Limpar busca">×</button>
         </div>
 
-        <div class="filter-row" id="faq-filters"></div>
+        <div class="filter-row" id="faq-filters" data-dyn></div>
 
         <div class="quick-row">
-          <button class="pill" data-quick="saque">Saques</button>
-          <button class="pill" data-quick="outro reino">Outro reino</button>
-          <button class="pill" data-quick="gemas">Gemas</button>
-          <button class="pill" data-quick="trocar de aliança">Trocar de aliança</button>
-          <button class="pill" data-quick="erros">Erros de iniciante</button>
+          <button class="pill" data-quick="saque" data-quick-en="raid">Saques</button>
+          <button class="pill" data-quick="outro reino" data-quick-en="other kingdom">Outro reino</button>
+          <button class="pill" data-quick="gemas" data-quick-en="gems">Gemas</button>
+          <button class="pill" data-quick="trocar de aliança" data-quick-en="switch alliance">Trocar de aliança</button>
+          <button class="pill" data-quick="erros" data-quick-en="mistakes">Erros de iniciante</button>
         </div>
 
-        <div id="faq-list"></div>
+        <div id="faq-list" data-dyn></div>
       </div>
     </section>
   </main>
@@ -804,10 +808,10 @@
     Guia comunitário [HEXX]GODSLAYERS · Reino #109 · Feito para consulta rápida no celular. Conteúdo de fãs, não oficial.
   </footer>
 
-  <div id="toast">Resposta copiada!</div>
+  <div id="toast" data-dyn>Resposta copiada!</div>
 
   <script>
-    const DEFAULT_DATA = {
+    const DEFAULT_PT = {
       ultimaAtualizacao: "2026-12-21",
       avisoSemana: "Foco no Duelo da Aliança (VS). Evitem ataques a alianças com pacto de não agressão (NAP) no Reino #109. Cerco à Capital na sexta-feira!",
       dicasDiarias: [
@@ -843,31 +847,510 @@
         { categoria: "Iniciantes", pergunta: "Como me proteger melhor quando ficar offline?", resposta: "Esvazie o Hospital, mande tropas sobrando para coleta segura, mantenha recursos extras em caixas fechadas e ative o Escudo de Paz se estiver acumulando para um upgrade grande." }
       ]
     };
+    const DEFAULT_EN = {
+  "ultimaAtualizacao": "2026-12-21",
+  "avisoSemana": "Focus on the Alliance Duel (VS). Avoid attacking alliances with a non-aggression pact (NAP) in Kingdom #109. Capital Siege on Friday!",
+  "dicasDiarias": [
+    "Monday (Intel): focus on Intel missions and Beast Cores.",
+    "Tuesday (Expansion): use construction speedups and open wagons.",
+    "Wednesday (Research): prioritize research for Alliance Duel and Soldiers.",
+    "Thursday (Hero): save UR shards and recruitment tickets for today.",
+    "Friday (Training): train troops and get ready for Capital Siege.",
+    "Saturday (Invasion): keep the Hospital clear and use a Peace Shield if you go offline."
+  ],
+  "calendario": [
+    {
+      "diaIdx": 1,
+      "nome": "Monday",
+      "pts": "1 pt",
+      "tema": "Intel / Intel Training",
+      "foco": "Intel missions, stamina and Beast Cores.",
+      "boss": "Tusk Berserker"
+    },
+    {
+      "diaIdx": 2,
+      "nome": "Tuesday",
+      "pts": "2 pts",
+      "tema": "Castle Expansion",
+      "foco": "Construction speedups, building upgrades, wagons and bounty rewards.",
+      "boss": "Tusk Boarlord"
+    },
+    {
+      "diaIdx": 3,
+      "nome": "Wednesday",
+      "pts": "2 pts",
+      "tema": "Tech Research",
+      "foco": "Research speedups and Honor Medals.",
+      "boss": "Tusk Butcher"
+    },
+    {
+      "diaIdx": 4,
+      "nome": "Thursday",
+      "pts": "2 pts",
+      "tema": "Hero Development",
+      "foco": "Hero shards (UR/SSR), recruitment tickets and Skill Medals.",
+      "boss": "Tusk Berserker"
+    },
+    {
+      "diaIdx": 5,
+      "nome": "Friday",
+      "pts": "2 pts",
+      "tema": "Troop Training",
+      "foco": "Training queues and speedups + Capital Siege (inside the kingdom).",
+      "boss": "Tusk Boarlord"
+    },
+    {
+      "diaIdx": 6,
+      "nome": "Saturday",
+      "pts": "4 pts",
+      "tema": "Elimination / Invasion",
+      "foco": "Cross-kingdom combat (KvK), kills and any speedup.",
+      "boss": "No fixed boss / War"
+    }
+  ],
+  "faq": [
+    {
+      "categoria": "VS Duel",
+      "pergunta": "What are the requirements to take part in the Alliance Duel (VS)?",
+      "resposta": "Generally you need Castle Lv. 11 or higher, to be in an alliance with at least 20 members, and for the alliance to be in the kingdom's Top 32 by power at Sunday matchmaking."
+    },
+    {
+      "categoria": "VS Duel",
+      "pergunta": "What happens if I switch alliance during the Duel?",
+      "resposta": "Whoever leaves loses that week's rewards, and whoever joins a new alliance usually goes 1 day without scoring points for the new group."
+    },
+    {
+      "categoria": "VS Duel",
+      "pergunta": "When should I use construction speedups?",
+      "resposta": "Prioritize Tuesday (Castle Expansion Day) to score maximum points in the Alliance Duel and open more chests."
+    },
+    {
+      "categoria": "VS Duel",
+      "pergunta": "What should I save for each VS day?",
+      "resposta": "Monday: Intel and Beast Cores. Tuesday: wagons, decorations, bounties and construction speedups. Wednesday: research and Honor Medals. Thursday: shards, recruitments and Skill Medals. Friday: troop training. Saturday: kills and any speedup."
+    },
+    {
+      "categoria": "Heroes",
+      "pergunta": "When should I use UR shards and hero EXP?",
+      "resposta": "Always save them for Thursday (Hero Development) to score in the Alliance Duel."
+    },
+    {
+      "categoria": "Heroes",
+      "pergunta": "How do I position heroes in the march?",
+      "resposta": "Heroes with a Shield icon (Tanks) go in the front line to absorb damage. Sword/Bow (Damage) and Cross (Healing/Support) heroes stay protected behind."
+    },
+    {
+      "categoria": "Heroes",
+      "pergunta": "Is it worth leveling several heroes at once?",
+      "resposta": "No. Put EXP, shards and gear on the 5 starters of Squad 1 until it is solid before investing in other squads."
+    },
+    {
+      "categoria": "Economy & Gems",
+      "pergunta": "How do I spend gems wisely?",
+      "resposta": "Before spending, check that the item speeds up your next Castle, scores in an active event and cannot be had for free. In paid packs, the 2x bonus usually only applies to the first purchase of each tier."
+    },
+    {
+      "categoria": "Economy & Gems",
+      "pergunta": "Why should I keep choice chests closed in my bag?",
+      "resposta": "Resources inside closed boxes cannot be looted. Only open what you need when starting a build or research."
+    },
+    {
+      "categoria": "Combat & Protection",
+      "pergunta": "Can I raid castles on Sundays?",
+      "resposta": "Yes, there is no lock in the game. Just respect Kingdom #109's NAP and stop when the yellow Raid Alert cuts yield to about 15%."
+    },
+    {
+      "categoria": "Combat & Protection",
+      "pergunta": "Can I raid another kingdom?",
+      "resposta": "Only during the official cross-server war windows (Kingdom Duel / KvK). Outside the event, you can only attack castles inside Kingdom #109."
+    },
+    {
+      "categoria": "Combat & Protection",
+      "pergunta": "What is Item Return for?",
+      "resposta": "It lets you turn loose resources back into closed boxes in your inventory (with a monthly limit and a short window after opening), protecting them from raids."
+    },
+    {
+      "categoria": "Beginners",
+      "pergunta": "What are the most common beginner mistakes?",
+      "resposta": "Spreading EXP over too many heroes, upgrading all buildings equally, spending gems outside events and forgetting to click Alliance Help before using speedups."
+    },
+    {
+      "categoria": "Beginners",
+      "pergunta": "How do I protect myself better when offline?",
+      "resposta": "Empty the Hospital, send spare troops out to gather safely, keep extra resources in closed boxes and activate the Peace Shield if you are stockpiling for a big upgrade."
+    }
+  ]
+};
+    const EN_MAP = {
+  "Guia para novos jogadores · Reino #109": "Guide for new players · Kingdom #109",
+  "Carregando dia...": "Loading day...",
+  "Atualizado:": "Updated:",
+  "Comece aqui": "Start here",
+  "Nosso Clã": "Our Clan",
+  "Guias": "Guides",
+  "Castelo 20–30": "Castle 20–30",
+  "Duelo VS": "VS Duel",
+  "Hoje": "Today",
+  "Dúvidas / FAQ": "FAQ",
+  "Bem-vindo ao [HEXX]GODSLAYERS": "Welcome to [HEXX]GODSLAYERS",
+  "Este guia é para quem acabou de chegar. Em poucos minutos você entende como a aliança funciona, o que fazer a cada dia e onde tirar dúvidas. Ninguém nasce sabendo: pergunte no chat da aliança sempre que travar.": "This guide is for people who just arrived. In a few minutes you will understand how the alliance works, what to do each day and where to get answers. Nobody is born knowing: ask in the alliance chat whenever you get stuck.",
+  "Escolha uma lição": "Pick a lesson",
+  "Ranks, regras e como convidar amigos": "Ranks, rules and how to invite friends",
+  "Rotina diária": "Daily routine",
+  "O que fazer todo dia ao abrir o jogo": "What to do every day when you open the game",
+  "Castelo 20 a 30": "Castle 20 to 30",
+  "Requisitos, custos e como chegar mais rápido": "Requirements, costs and how to get there faster",
+  "Duelo da Aliança (VS)": "Alliance Duel (VS)",
+  "O que guardar para cada dia da semana": "What to save for each day of the week",
+  "Mina de Ouro": "Gold Mine",
+  "A batalha semanal 20 contra 20": "The weekly 20 vs 20 battle",
+  "Heróis e esquadrões": "Heroes and squads",
+  "Quem usar e onde posicionar": "Who to use and where to place them",
+  "Itens e recursos": "Items and resources",
+  "Aceleradores, baús e proteção": "Speedups, chests and protection",
+  "Presente da aliança": "Alliance Gift",
+  "Resgate diário e ajudas": "Daily claim and help",
+  "Pesquise e copie a resposta": "Search and copy the answer",
+  "Sua primeira semana": "Your first week",
+  "Marque o que já fez. O progresso fica salvo no seu navegador.": "Check what you have done. Progress is saved in your browser.",
+  "As cinco regras de ouro do recruta": "The five golden rules for recruits",
+  "Vida real primeiro.": "Real life first.",
+  "Ficar offline não é problema. Família, trabalho e sono vêm antes do jogo.": "Being offline is fine. Family, work and sleep come before the game.",
+  "Leia antes de agir.": "Read before you act.",
+  "As ordens da liderança chegam pelo chat, pelo correio e pelos avisos da aliança.": "Leadership orders arrive through chat, mail and alliance announcements.",
+  "Ajude e peça ajuda.": "Help and ask for help.",
+  "Clique em Ajuda da Aliança todos os dias.": "Click Alliance Help every day.",
+  "Guarde para o dia certo.": "Save for the right day.",
+  "Aceleradores e itens rendem mais no tema certo do VS.": "Speedups and items are worth more on the matching VS theme.",
+  "Pergunte.": "Ask.",
+  "Nenhuma dúvida é boba. Os líderes preferem explicar a ver você perdido.": "No question is silly. Leaders prefer explaining over seeing you lost.",
+  "Aviso da Semana": "Notice of the Week",
+  "Foco no Duelo da Aliança (VS). Evitem ataques a alianças com pacto de não agressão (NAP) no Reino #109. Cerco à Capital na sexta-feira!": "Focus on the Alliance Duel (VS). Avoid attacking alliances with a non-aggression pact (NAP) in Kingdom #109. Capital Siege on Friday!",
+  "Resumo de Hoje (": "Today's Summary (",
+  "Dicas Rápidas da Semana": "Quick Tips of the Week",
+  "Checklist Antes de Ficar Offline": "Checklist Before Going Offline",
+  "Salvo automaticamente no seu navegador.": "Saved automatically in your browser.",
+  "Duelo da Aliança (VS): o que fazer em cada dia": "Alliance Duel (VS): what to do each day",
+  "O dia atual fica destacado em dourado. Os pontos seguem o formato padrão (1 pt na segunda, 2 pts de terça a sexta e 4 pts no sábado).": "Today is highlighted in gold. Points follow the standard format (1 pt on Monday, 2 pts Tuesday to Friday and 4 pts on Saturday).",
+  "Guias Gerais de Evolução": "General Growth Guides",
+  "Ordem de Prioridade de Edifícios": "Building Priority Order",
+  "1. Castelo primeiro:": "1. Castle first:",
+  "ele define o limite de nível dos heróis e libera o resto. Abra o painel de upgrade para ver o que falta.": "it sets your heroes' level cap and unlocks everything else. Open the upgrade panel to see what is missing.",
+  "2. Edifícios exigidos:": "2. Required buildings:",
+  "a partir do castelo 10, níveis pares pedem Quartel e o edifício da facção; níveis ímpares pedem Fortaleza da Aliança e Torre de Estudos 1, sempre um nível abaixo do alvo.": "from Castle 10, even levels need Barracks and the faction building; odd levels need Alliance Keep and Scholar Tower I, always one level below the target.",
+  "3. Produção de recursos:": "3. Resource production:",
+  "suba o suficiente para pagar o próximo castelo.": "upgrade enough to afford the next Castle.",
+  "Dica:": "Tip:",
+  "subir todos os edifícios por igual é o caminho mais lento. Veja a aba": "upgrading every building equally is the slowest path. See the",
+  "para o plano completo.": "tab for the full plan.",
+  "Formação de Equipes e Sinergia de Facção": "Squad Building and Faction Synergy",
+  "Foque em 1 esquadrão principal:": "Focus on 1 main squad:",
+  "concentre EXP, fragmentos e equipamentos nos 5 titulares antes de investir na Equipa 2 ou 3.": "put EXP, shards and gear on your 5 starters before investing in Squad 2 or 3.",
+  "Bônus de Facção:": "Faction Bonus:",
+  "combinar heróis da mesma facção (Tribo/Urso, Legião/Leão ou Patrulheiro/Águia) fortalece toda a marcha.": "combining heroes of the same faction (Tribe/Bear, Legion/Lion or Ranger/Eagle) strengthens the whole march.",
+  "Posicionamento:": "Positioning:",
+  "heróis com ícone de": "heroes marked with",
+  "Escudo (Tanques)": "Shield (Tanks)",
+  "vão na linha de frente; heróis de": "go in the front line; heroes marked with",
+  "Espada/Arco (Dano)": "Sword/Bow (Damage)",
+  "e": "and",
+  "Cruz (Cura/Suporte)": "Cross (Healing/Support)",
+  "ficam na linha de trás.": "stay in the back line.",
+  "Estratégia de Saque e Alerta de Saque": "Raiding Strategy and Raid Alert",
+  "Quando o ícone de": "When the",
+  "Alerta de Saque": "Raid Alert",
+  "(amarelo) aparecer abaixo do seu poder, o rendimento de saque cai para cerca de 15%.": "icon (yellow) appears below your power, raid yield drops to about 15%.",
+  "Ao atingir esse limite diário, pare de atacar castelos e redirecione as marchas para coletas no mapa até o próximo reset.": "Once you hit that daily limit, stop attacking castles and send your marches to gather on the map until the next reset.",
+  "Mantenha o": "Keep the",
+  "Escudo de Paz": "Peace Shield",
+  "ativo enquanto estiver acumulando grandes quantidades de comida e madeira.": "active while you are stockpiling large amounts of food and wood.",
+  "Pesquisas Recomendadas na Academia": "Recommended Research at the Academy",
+  "Duelo da Aliança:": "Alliance Duel:",
+  "acelera a abertura de baús e pontos diários do VS.": "speeds up chest opening and daily VS points.",
+  "Soldados:": "Soldiers:",
+  "aumenta diretamente a força das tropas em combate.": "directly increases troop strength in combat.",
+  "Economia:": "Economy:",
+  "útil para bônus rápidos de coleta e construção quando sobrar fila.": "useful for quick gathering and construction bonuses when you have spare queue time.",
+  "Rotina diária para crescer rápido": "Daily routine to grow fast",
+  "Ao abrir o jogo:": "When you open the game:",
+  "leia o correio, os avisos e o chat da aliança. As ordens chegam por ali primeiro.": "read mail, announcements and the alliance chat. Orders arrive there first.",
+  "Aliança:": "Alliance:",
+  "resgate seu presente e clique em Ajuda da Aliança.": "claim your gift and click Alliance Help.",
+  "Filas:": "Queues:",
+  "nunca deixe a fila de construção ou de pesquisa parada. Se vai ficar offline, coloque algo longo.": "never leave the construction or research queue idle. If you will be offline, queue something long.",
+  "Tema do dia:": "Theme of the day:",
+  "confira a aba": "check the",
+  "e use os aceleradores certos para o Duelo VS.": "tab and use the right speedups for the VS Duel.",
+  "Antes de sair:": "Before logging off:",
+  "esvazie o Hospital, mande as marchas para coleta e ative o Escudo de Paz se estiver acumulando recursos.": "empty the Hospital, send marches out to gather and activate the Peace Shield if you are stockpiling resources.",
+  "Heróis: quem usar e onde posicionar": "Heroes: who to use and where to place them",
+  "Um esquadrão de cada vez:": "One squad at a time:",
+  "invista primeiro nos 5 titulares. Espalhar EXP em muitos heróis atrasa todo mundo.": "invest in the 5 starters first. Spreading EXP over many heroes slows everyone down.",
+  "Linha de frente:": "Front line:",
+  "Tanques (ícone de escudo) absorvem dano.": "Tanks (shield icon) absorb damage.",
+  "Linha de trás:": "Back line:",
+  "heróis de dano (espada ou arco) e de suporte (cruz).": "damage heroes (sword or bow) and support heroes (cross).",
+  "Facção:": "Faction:",
+  "heróis da mesma facção dão bônus à marcha inteira.": "heroes of the same faction give a bonus to the whole march.",
+  "Quando investir:": "When to invest:",
+  "fragmentos, EXP e bilhetes de recrutamento rendem mais na quinta, dia de Desenvolvimento de Herói.": "shards, EXP and recruitment tickets go further on Thursday, Hero Development day.",
+  "Itens, recursos e proteção": "Items, resources and protection",
+  "Aceleradores:": "Speedups:",
+  "separe por tipo (construção, pesquisa, treino e universais) e use no dia do VS correspondente.": "sort by type (construction, research, training and universal) and use them on the matching VS day.",
+  "Baús de escolha fechados:": "Closed choice chests:",
+  "recursos guardados em caixas fechadas não podem ser saqueados. Abra só na hora de usar.": "resources kept in closed boxes cannot be looted. Open them only when you need them.",
+  "Gemas:": "Gems:",
+  "antes de gastar, pergunte se acelera seu próximo Castelo, se pontua em evento ativo e se não dá para conseguir de graça.": "before spending, ask whether it speeds up your next Castle, scores in an active event and cannot be had for free.",
+  "Escudo de Paz:": "Peace Shield:",
+  "use quando for ficar offline com muito recurso acumulado.": "use it when you will be offline with a lot of stockpiled resources.",
+  "Presente da aliança e ajudas": "Alliance Gift and help",
+  "Resgate todo dia:": "Claim every day:",
+  "o nível do presente sobe com os resgates dos membros, e todos ganham mais.": "the gift level rises with members' claims, and everyone gets more.",
+  "Ajuda da Aliança:": "Alliance Help:",
+  "clique antes de acelerar. Cada ajuda reduz o tempo da obra ou pesquisa dos colegas.": "click before you speed up. Each help cuts the build or research time of your teammates.",
+  "Correio:": "Mail:",
+  "recompensas e avisos importantes chegam por lá. Abra com frequência.": "rewards and important announcements arrive there. Open it often.",
+  "Conquista da Mina de Ouro (batalha semanal 20 x 20)": "Gold Mine Conquest (weekly 20 vs 20 battle)",
+  "O que é:": "What it is:",
+  "batalha semanal entre duas alianças. Vence quem tiver mais pontos de campo de batalha, controlando edifícios.": "a weekly battle between two alliances. Whoever has more battlefield points wins, by controlling buildings.",
+  "Quem joga:": "Who plays:",
+  "20 titulares e 10 reservas, escolhidos por um R4 ou R5. Avise a liderança na inscrição se pode participar.": "20 starters and 10 reserves, picked by an R4 or R5. Tell leadership at sign-up if you can play.",
+  "Sem mortes:": "No deaths:",
+  "os soldados não morrem. Os feridos recuperam depois da batalha.": "soldiers do not die. The wounded recover after the battle.",
+  "Requisitos:": "Requirements:",
+  "aliança entre as 32 mais poderosas do reino e com pelo menos 7 dias; castelo nível 15 ou mais, fora da Zona Morta da Capital.": "alliance among the 32 strongest in the kingdom and at least 7 days old; Castle level 15 or higher, outside the Capital Dead Zone.",
+  "No dia:": "On the day:",
+  "leia o plano de batalha no correio, fique na zona segura durante a preparação e siga quem estiver chamando.": "read the battle plan in the mail, stay in the safe zone during preparation and follow whoever is calling.",
+  "Informações de guias de fãs. Confirme os detalhes e o horário com a liderança.": "Information from fan guides. Confirm details and timing with leadership.",
+  "Manual de crescimento: Castelo 20 a 30": "Growth manual: Castle 20 to 30",
+  "Quanto maior o castelo, maior o limite de nível dos heróis (5 vezes o nível do castelo, segundo guias de jogadores). Por isso o castelo é o motor do crescimento. Os números abaixo são tempos e custos base, sem bônus de velocidade.": "The higher your Castle, the higher your hero level cap (5 times the Castle level, according to player guides). That makes the Castle the engine of growth. The numbers below are base times and costs, without speed bonuses.",
+  "A regra simples dos requisitos": "The simple rule for requirements",
+  "Castelo par (20, 22, 24…):": "Even Castle (20, 22, 24…):",
+  "Quartel + edifício da sua facção (Forja da Tribo, Bastião da Legião ou Retiro dos Patrulheiros), um nível abaixo do alvo.": "Barracks + your faction building (Tribe Forge, Legion Bastion or Ranger Retreat), one level below the target.",
+  "Castelo ímpar (21, 23, 25…):": "Odd Castle (21, 23, 25…):",
+  "Fortaleza da Aliança + Torre de Estudos 1, um nível abaixo do alvo.": "Alliance Keep + Scholar Tower I, one level below the target.",
+  "Exemplo: para ir de 20 para 21 você precisa de Fortaleza da Aliança nv. 20 e Torre de Estudos 1 nv. 20. Se estiverem no 19, essas obras entram no seu orçamento antes.": "Example: to go from 20 to 21 you need Alliance Keep lv. 20 and Scholar Tower I lv. 20. If they are at 19, those builds go into your budget first.",
+  "Tabela de upgrades": "Upgrade table",
+  "Madeira e comida têm o mesmo valor (cada). Tempo em dias, sem bônus.": "Wood and food cost the same (each). Time in days, without bonuses.",
+  "Fonte: guias de comunidade que usam dados de jogadores. Os pontos 20→21, 25→26 e 29→30 batem entre duas fontes. Confira o custo exato no painel de upgrade do seu jogo.": "Source: community guides that use player data. The 20→21, 25→26 and 29→30 points match across two sources. Check the exact cost in your game's upgrade panel.",
+  "Plano por fase": "Plan by phase",
+  "20 a 24 · Base": "20 to 24 · Foundation",
+  "Obras de 5 a 15 dias. Hora de montar a produção de recursos e emparelhar os edifícios exigidos. Comece o par do nível seguinte enquanto o castelo sobe.": "Builds of 5 to 15 days. Time to set up resource production and pair up the required buildings. Start the next level's pair while the Castle is upgrading.",
+  "25 a 27 · Aceleração": "25 to 27 · Acceleration",
+  "Obras de 20 a 34 dias. Os custos passam de 150 milhões de madeira. Pare de gastar recursos em coisas que não levam ao próximo castelo.": "Builds of 20 to 34 days. Costs go past 150 million wood. Stop spending resources on things that do not lead to the next Castle.",
+  "28 a 30 · Reta final": "28 to 30 · Final stretch",
+  "Obras de 47 a 93 dias. Aqui os aceleradores fazem a maior diferença. Planeje com meses de antecedência.": "Builds of 47 to 93 days. Speedups make the biggest difference here. Plan months ahead.",
+  "Como chegar mais rápido": "How to get there faster",
+  "Filas e construtores": "Queues and builders",
+  "Segunda fila de construção:": "Second construction queue:",
+  "um guia a chama de a melhor compra permanente. Se for gastar dinheiro ou gemas, é a primeira opção a considerar.": "one guide calls it the best permanent purchase. If you are going to spend money or gems, it is the first option to consider.",
+  "Um construtor sempre no castelo:": "One builder always on the Castle:",
+  "a cadeia do castelo define o limite dos heróis e libera tudo. Construtores extras trabalham na economia.": "the Castle chain sets the hero cap and unlocks everything. Extra builders work on the economy.",
+  "Antecipe os requisitos:": "Plan ahead for requirements:",
+  "comece os edifícios do próximo castelo enquanto o atual sobe.": "start the next Castle's buildings while the current one upgrades.",
+  "Nunca deixe a fila vazia.": "Never leave the queue empty.",
+  "Obras curtas quando você está online, obras longas antes de dormir.": "Short builds while you are online, long builds before sleeping.",
+  "Recursos: ganhe mais, perca menos": "Resources: earn more, lose less",
+  "Produção suficiente:": "Enough production:",
+  "suba as fazendas e serrarias o bastante para pagar o próximo castelo, sem exagero.": "upgrade farms and sawmills just enough to pay for the next Castle, no more.",
+  "Moedas:": "Coins:",
+  "a partir do castelo 7, custam cerca de um quinto da madeira. Confira antes de usar aceleradores.": "from Castle 7 on, they cost about a fifth of the wood. Check before using speedups.",
+  "Esquadrões ociosos coletam:": "Idle squads gather:",
+  "deixe as marchas coletando sempre que não estiverem em uso.": "keep marches gathering whenever they are not in use.",
+  "Baús de recursos fechados:": "Closed resource chests:",
+  "abra só na hora de pagar a obra. Fechados, não podem ser saqueados.": "open only when it is time to pay for the build. Closed, they cannot be looted.",
+  "Não suba tudo por igual:": "Do not upgrade everything equally:",
+  "é o jeito mais lento de crescer. Priorize o que o castelo pede.": "it is the slowest way to grow. Prioritize what the Castle asks for.",
+  "Aceleradores e gemas": "Speedups and gems",
+  "Recursos antes de aceleradores:": "Resources before speedups:",
+  "acelerar não adianta se faltar madeira ou moedas.": "speeding up is useless if you lack wood or coins.",
+  "Ajuda da Aliança primeiro:": "Alliance Help first:",
+  "peça ajuda nas obras longas antes de gastar acelerador.": "ask for help on long builds before spending a speedup.",
+  "Aceleradores de construção no dia 2 do Duelo VS (terça):": "Construction speedups on VS Duel day 2 (Tuesday):",
+  "é o tema do dia e rende pontos extras.": "it is the theme of the day and earns extra points.",
+  "Favor Real (Arquiteto ou Estudioso):": "Royal Favor (Architect or Scholar):",
+  "dá um bônus curto de velocidade. Use em obras grandes.": "gives a short speed bonus. Use it on big builds.",
+  "evite gastar gemas só para terminar um timer.": "avoid spending gems just to finish a timer.",
+  "Eventos:": "Events:",
+  "alguns contam o início do upgrade e outros a conclusão. Leia as regras do evento antes de planejar. Um guia sugere começar obras longas no domingo para terminarem na terça.": "some count the start of the upgrade and others the completion. Read the event rules before planning. One guide suggests starting long builds on Sunday so they finish on Tuesday.",
+  "Estas dicas vêm de guias de comunidade (dezembro de 2026). O jogo muda com frequência: confirme o que for importante com a liderança antes de gastar recursos raros.": "These tips come from community guides (December 2026). The game changes often: confirm anything important with leadership before spending rare resources.",
+  "O Conselho": "The Council",
+  "Ranks da aliança": "Alliance ranks",
+  "Líder": "Leader",
+  "Conduz a aliança e fala em nome do clã no reino.": "Runs the alliance and speaks for the clan in the kingdom.",
+  "Oficiais": "Officers",
+  "Cuidam de diplomacia, território, eventos e recrutamento.": "Handle diplomacy, territory, events and recruiting.",
+  "Núcleo ativo": "Active core",
+  "Membros confiáveis, presentes nas competições.": "Trusted members, present in the competitions.",
+  "Membros": "Members",
+  "Já provaram seu valor e continuam crescendo.": "Have proven themselves and keep growing.",
+  "Recrutas": "Recruits",
+  "Recém-chegados. Aprendam o básico, leiam os avisos e perguntem à vontade.": "Newcomers. Learn the basics, read the announcements and ask away.",
+  "Convide um amigo": "Invite a friend",
+  "Somente R4 e R5 podem compartilhar o link de convite. Se você é R1 a R3, peça a um oficial para postar.": "Only R4 and R5 can share the invite link. If you are R1 to R3, ask an officer to post it.",
+  "Abra a tela de Aliança e toque em Configurações (ícone de engrenagem).": "Open the Alliance screen and tap Settings (gear icon).",
+  "Toque em Link de Convite, na coluna da esquerda, em Permissões.": "Tap Invite Link, in the left column, under Permissions.",
+  "Escreva uma mensagem curta e envie no chat Mundial ou em Inglês. Ambos são gratuitos.": "Write a short message and send it in the World or English chat. Both are free.",
+  "Regras do Clã & Convivência no Reino #109": "Clan Rules & Coexistence in Kingdom #109",
+  "Respeito ao NAP": "Respect the NAP",
+  "Não ataque nem saqueie jogadores de alianças protegidas pelo acordo de não agressão (NAP) do Reino #109. Em dúvida, pergunte no chat antes de marchar.": "Do not attack or raid players from alliances protected by Kingdom #109's non-aggression pact (NAP). When in doubt, ask in chat before marching.",
+  "Participação no VS": "Taking part in VS",
+  "Guarde aceleradores e itens para o dia correto do Duelo da Aliança. Sempre peça e clique em": "Save speedups and items for the right day of the Alliance Duel. Always ask for and click",
+  "Ajuda da Aliança": "Alliance Help",
+  "antes de acelerar obras ou pesquisas.": "before speeding up builds or research.",
+  "Hospital e Escudo": "Hospital and Shield",
+  "Antes de eventos de guerra (Cerco à Capital na sexta ou Invasão no sábado), esvazie o Hospital. Vai ficar offline com recursos sobrando? Ative o Escudo de Paz.": "Before war events (Capital Siege on Friday or Invasion on Saturday), empty the Hospital. Going offline with spare resources? Activate the Peace Shield.",
+  "Comunicação": "Communication",
+  "Fique atento aos avisos da liderança (R4/R5) no chat da aliança sobre horários de chefe, rallys e defesas de território.": "Pay attention to leadership (R4/R5) announcements in the alliance chat about boss times, rallies and territory defense.",
+  "Assistente / FAQ do Clã": "Clan Assistant / FAQ",
+  "Pesquise uma dúvida ou filtre por categoria. Use o botão": "Search a question or filter by category. Use the",
+  "Copiar resposta": "Copy answer",
+  "para colar no chat do jogo.": "button to paste into the game chat.",
+  "Saques": "Raids",
+  "Outro reino": "Other kingdom",
+  "Gemas": "Gems",
+  "Trocar de aliança": "Switch alliance",
+  "Erros de iniciante": "Beginner mistakes",
+  "Guia comunitário [HEXX]GODSLAYERS · Reino #109 · Feito para consulta rápida no celular. Conteúdo de fãs, não oficial.": "Community guide [HEXX]GODSLAYERS · Kingdom #109 · Made for quick reference on your phone. Fan content, not official.",
+  "Resposta copiada!": "Copied!"
+};
 
-    const CHECKLIST_ITEMS = [
-      { id: "escudo", label: "Escudo de Paz ativo (se estiver acumulando recursos)" },
-      { id: "hospital", label: "Hospital limpo / sem tropas feridas" },
-      { id: "coleta", label: "Marchas enviadas para coleta ou protegidas" },
-      { id: "ajuda", label: "Ajuda da Aliança clicada antes de acelerar obras" },
-      { id: "bau", label: "Baús de escolha mantidos fechados na mochila" }
+    const UI = {
+      pt: {
+        all: "Todos", today: "HOJE", boss: "Chefe", bossWanted: "Chefe Procurado", vsValue: "Valor no VS",
+        focus: "Foco", todayPrefix: "Hoje: ", copy: "Copiar resposta", copied: "Resposta copiada!", copyFail: "Não foi possível copiar.",
+        sundayBadge: "Hoje: Domingo · Preparação", sundayTitle: "Domingo — Descanso e Pareamento",
+        sundaySummary: "Dia de organizar recursos, respeitar o NAP, fazer coletas e aguardar o pareamento semanal do Duelo da Aliança.",
+        sundayTip: "Dica: guarde aceleradores para a virada da semana.",
+        noResult: q => `Nenhuma resposta encontrada para "<strong>${q}</strong>". Tente outra palavra ou limpe os filtros.`,
+        tUpgrade: "Upgrade", tBuildings: "Edifícios exigidos", tWoodFood: "Madeira e comida", tCoins: "Moedas", tDays: "Dias",
+        totWood: "madeira e comida (cada) de 19 a 30", totCoins: "moedas de 19 a 30", totDays: "tempo base somado, sem bônus",
+        bi: " bi", days: " dias", barracks: "Quartel", keep: "Fortaleza da Aliança", tower: "Torre de Estudos 1", faction: "edifício da facção", lv: "nv.",
+        placeholder: "Ex.: aceleradores, saque, gemas, outro reino, trocar de aliança...", clear: "Limpar busca", alt: "Logo HEXX",
+        title: "[HEXX]GODSLAYERS — Guia para Novos Jogadores | Reino #109", locale: "pt-BR"
+      },
+      en: {
+        all: "All", today: "TODAY", boss: "Boss", bossWanted: "Wanted Boss", vsValue: "VS value",
+        focus: "Focus", todayPrefix: "Today: ", copy: "Copy answer", copied: "Copied!", copyFail: "Could not copy.",
+        sundayBadge: "Today: Sunday · Preparation", sundayTitle: "Sunday — Rest and Matchmaking",
+        sundaySummary: "A day to organize resources, respect the NAP, gather, and wait for the weekly Alliance Duel matchmaking.",
+        sundayTip: "Tip: save your speedups for the start of the new week.",
+        noResult: q => `No answer found for "<strong>${q}</strong>". Try another word or clear the filters.`,
+        tUpgrade: "Upgrade", tBuildings: "Required buildings", tWoodFood: "Wood and food", tCoins: "Coins", tDays: "Days",
+        totWood: "wood and food (each) from 19 to 30", totCoins: "coins from 19 to 30", totDays: "total base time, no bonuses",
+        bi: " B", days: " days", barracks: "Barracks", keep: "Alliance Keep", tower: "Scholar Tower I", faction: "faction building", lv: "lv.",
+        placeholder: "E.g.: speedups, raid, gems, other kingdom, switch alliance...", clear: "Clear search", alt: "HEXX logo",
+        title: "[HEXX]GODSLAYERS — New Player Guide | Kingdom #109", locale: "en-US"
+      }
+    };
+
+    const CHECK = {
+      pt: [
+        { id: "escudo", label: "Escudo de Paz ativo (se estiver acumulando recursos)" },
+        { id: "hospital", label: "Hospital limpo / sem tropas feridas" },
+        { id: "coleta", label: "Marchas enviadas para coleta ou protegidas" },
+        { id: "ajuda", label: "Ajuda da Aliança clicada antes de acelerar obras" },
+        { id: "bau", label: "Baús de escolha mantidos fechados na mochila" }
+      ],
+      en: [
+        { id: "escudo", label: "Peace Shield active (if you are stockpiling resources)" },
+        { id: "hospital", label: "Hospital clear / no wounded troops" },
+        { id: "coleta", label: "Marches sent to gather or protected" },
+        { id: "ajuda", label: "Alliance Help clicked before speeding up builds" },
+        { id: "bau", label: "Choice chests kept closed in the bag" }
+      ]
+    };
+    const NOVATO = {
+      pt: [
+        { id: "chat", label: "Entrar no chat da aliança e me apresentar" },
+        { id: "correio", label: "Ler o correio e os avisos da aliança" },
+        { id: "presente", label: "Resgatar o presente da aliança" },
+        { id: "ajuda", label: "Clicar em Ajuda da Aliança" },
+        { id: "esquadrao", label: "Escolher meu esquadrão principal" },
+        { id: "vs", label: "Conferir o tema do dia do Duelo VS" },
+        { id: "offline", label: "Esvaziar o Hospital e ativar o Escudo antes de sair" },
+        { id: "cla", label: "Ler a aba Nosso Clã" }
+      ],
+      en: [
+        { id: "chat", label: "Join the alliance chat and introduce myself" },
+        { id: "correio", label: "Read mail and alliance announcements" },
+        { id: "presente", label: "Claim the alliance gift" },
+        { id: "ajuda", label: "Click Alliance Help" },
+        { id: "esquadrao", label: "Choose my main squad" },
+        { id: "vs", label: "Check today's VS Duel theme" },
+        { id: "offline", label: "Empty the Hospital and activate the Shield before logging off" },
+        { id: "cla", label: "Read the Our Clan tab" }
+      ]
+    };
+    const CASTELO = [
+      { de: 19, mf: 38, moedas: 7.6, dias: 5.4 },
+      { de: 20, mf: 53, moedas: 10.6, dias: 7.1 },
+      { de: 21, mf: 69, moedas: 13.8, dias: 9.2 },
+      { de: 22, mf: 90, moedas: 18, dias: 11.9 },
+      { de: 23, mf: 120, moedas: 24, dias: 15.5 },
+      { de: 24, mf: 150, moedas: 30, dias: 20.1 },
+      { de: 25, mf: 200, moedas: 40, dias: 26.2 },
+      { de: 26, mf: 260, moedas: 52, dias: 34 },
+      { de: 27, mf: 340, moedas: 68, dias: 47.6 },
+      { de: 28, mf: 440, moedas: 88, dias: 66.7 },
+      { de: 29, mf: 570, moedas: 114, dias: 93.4 }
     ];
 
-    const NOVATO_ITEMS = [
-      { id: "chat", label: "Entrar no chat da aliança e me apresentar" },
-      { id: "correio", label: "Ler o correio e os avisos da aliança" },
-      { id: "presente", label: "Resgatar o presente da aliança" },
-      { id: "ajuda", label: "Clicar em Ajuda da Aliança" },
-      { id: "esquadrao", label: "Escolher meu esquadrão principal" },
-      { id: "vs", label: "Conferir o tema do dia do Duelo VS" },
-      { id: "offline", label: "Esvaziar o Hospital e ativar o Escudo antes de sair" },
-      { id: "cla", label: "Ler a aba Nosso Clã" }
-    ];
+    const ALL = "__all__";
+    let LANG = "pt";
+    try {
+      const saved = localStorage.getItem("hexx_lang");
+      LANG = (saved === "pt" || saved === "en") ? saved : ((navigator.language || "").toLowerCase().startsWith("pt") ? "pt" : "en");
+    } catch {}
+    const ui = () => UI[LANG];
 
-    let state = { ...DEFAULT_DATA };
-    let activeCategory = "Todos";
+    let updates = null;
+    let state = { ...DEFAULT_PT };
+    let activeCategory = ALL;
     let searchQuery = "";
 
-    // Tabs
+    const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, character => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[character]);
+    const normalize = value => String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+
+    // ---------- Static text translation ----------
+    const textNodes = [];
+    (function collectTextNodes() {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode(n) {
+          if (!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          const p = n.parentElement;
+          if (!p || p.closest("script, style, [data-dyn]")) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      let n;
+      while ((n = walker.nextNode())) { n._pt = n.nodeValue; textNodes.push(n); }
+    })();
+
+    function applyStatic() {
+      textNodes.forEach(n => {
+        const pt = n._pt;
+        const key = pt.replace(/\s+/g, " ").trim();
+        const en = EN_MAP[key];
+        if (LANG === "en" && en) {
+          n.nodeValue = pt.match(/^\s*/)[0] + en + pt.match(/\s*$/)[0];
+        } else {
+          n.nodeValue = pt;
+        }
+      });
+      const u = ui();
+      document.documentElement.lang = LANG === "en" ? "en" : "pt-BR";
+      document.title = u.title;
+      document.getElementById("faq-search").placeholder = u.placeholder;
+      document.getElementById("faq-clear").title = u.clear;
+      const logo = document.querySelector(".logo-frame img");
+      if (logo) logo.alt = u.alt;
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === LANG));
+    }
+
+    // ---------- Tabs ----------
     function activateTab(name) {
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === name));
@@ -894,13 +1377,10 @@
       setTimeout(() => t.classList.remove("show"), 1800);
     }
 
-    const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, character => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    })[character]);
-    const normalize = value => String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-    function mergeFAQ(updates) {
-      const items = new Map(DEFAULT_DATA.faq.map(item => [normalize(item.pergunta), item]));
-      if (Array.isArray(updates)) updates.forEach(item => {
+    // ---------- Data ----------
+    function mergeFAQ(baseFaq, extra) {
+      const items = new Map((baseFaq || []).map(item => [normalize(item.pergunta), item]));
+      if (Array.isArray(extra)) extra.forEach(item => {
         if (item && typeof item.pergunta === "string" && typeof item.resposta === "string") {
           items.set(normalize(item.pergunta), item);
         }
@@ -908,98 +1388,76 @@
       return [...items.values()];
     }
 
+    function buildState() {
+      const base = LANG === "en" ? DEFAULT_EN : DEFAULT_PT;
+      let d = {};
+      if (updates) {
+        if (LANG === "en") {
+          const en = updates.en || {};
+          d = {
+            ultimaAtualizacao: updates.ultimaAtualizacao,
+            avisoSemana: en.avisoSemana ?? updates.avisoSemana,
+            dicasDiarias: en.dicasDiarias ?? updates.dicasDiarias,
+            calendario: en.calendario,
+            faq: en.faq,
+            conselho: en.conselho ?? updates.conselho
+          };
+        } else {
+          const { en, ...rest } = updates;
+          d = rest;
+        }
+      }
+      Object.keys(d).forEach(k => d[k] === undefined && delete d[k]);
+      state = {
+        ...base, ...d,
+        calendario: d.calendario?.length ? d.calendario : base.calendario,
+        faq: mergeFAQ(base.faq, d.faq)
+      };
+    }
+
+    // ---------- Rendering ----------
     function renderBase() {
+      const u = ui();
       document.getElementById("last-update").textContent = state.ultimaAtualizacao || "—";
       document.getElementById("weekly-notice").textContent = state.avisoSemana || "";
 
       const tipsEl = document.getElementById("daily-tips-list");
       tipsEl.innerHTML = (state.dicasDiarias || []).map(d => `<li style="margin-bottom:6px;">${escapeHTML(d)}</li>`).join("");
 
-      const jsDay = new Date().getDay(); // 0=Dom, 1=Seg...6=Sab
-      const cal = state.calendario || DEFAULT_DATA.calendario;
+      const jsDay = new Date().getDay();
+      const cal = state.calendario;
       const todayItem = cal.find(c => c.diaIdx === jsDay);
 
       if (todayItem) {
-        document.getElementById("today-badge").textContent = `Hoje: ${todayItem.nome} · ${todayItem.tema}`;
+        document.getElementById("today-badge").textContent = `${u.todayPrefix}${todayItem.nome} · ${todayItem.tema}`;
         document.getElementById("today-name-title").textContent = `${todayItem.nome} — ${todayItem.tema}`;
-        document.getElementById("today-summary").textContent = `Foco: ${todayItem.foco}`;
-        document.getElementById("today-boss").textContent = `Chefe Procurado: ${todayItem.boss} · Valor no VS: ${todayItem.pts}`;
+        document.getElementById("today-summary").textContent = `${u.focus}: ${todayItem.foco}`;
+        document.getElementById("today-boss").textContent = `${u.bossWanted}: ${todayItem.boss} · ${u.vsValue}: ${todayItem.pts}`;
       } else {
-        document.getElementById("today-badge").textContent = "Hoje: Domingo · Preparação";
-        document.getElementById("today-name-title").textContent = "Domingo — Descanso e Pareamento";
-        document.getElementById("today-summary").textContent = "Dia de organizar recursos, respeitar o NAP, fazer coletas e aguardar o pareamento semanal do Duelo da Aliança.";
-        document.getElementById("today-boss").textContent = "Dica: guarde aceleradores para a virada da semana.";
+        document.getElementById("today-badge").textContent = u.sundayBadge;
+        document.getElementById("today-name-title").textContent = u.sundayTitle;
+        document.getElementById("today-summary").textContent = u.sundaySummary;
+        document.getElementById("today-boss").textContent = u.sundayTip;
       }
 
-      const calGrid = document.getElementById("calendar-grid");
-      calGrid.innerHTML = cal.map(c => `
+      document.getElementById("calendar-grid").innerHTML = cal.map(c => `
         <div class="day-card ${c.diaIdx === jsDay ? "today" : ""}">
           <div class="day-head">
             <span class="day-name">${escapeHTML(c.nome)}</span>
-            <span class="day-pts">${c.diaIdx === jsDay ? "HOJE · " : ""}${escapeHTML(c.pts)}</span>
+            <span class="day-pts">${c.diaIdx === jsDay ? u.today + " · " : ""}${escapeHTML(c.pts)}</span>
           </div>
           <h3>${escapeHTML(c.tema)}</h3>
           <p class="muted" style="margin-bottom:6px;">${escapeHTML(c.foco)}</p>
-          <p style="font-size:0.78rem; color:var(--gold);">Chefe: ${escapeHTML(c.boss)}</p>
+          <p style="font-size:0.78rem; color:var(--gold);">${u.boss}: ${escapeHTML(c.boss)}</p>
         </div>
       `).join("");
     }
 
-    function renderChecklist() {
+    function renderCheckGroup(wrapId, items, storageKey, onChange) {
       let saved = {};
-      try { saved = JSON.parse(localStorage.getItem("hexx_checklist") || "{}") || {}; } catch {}
-      const wrap = document.getElementById("offline-checklist");
-      wrap.innerHTML = CHECKLIST_ITEMS.map(item => `
-        <label class="check-item ${saved[item.id] ? "done" : ""}">
-          <input type="checkbox" data-id="${item.id}" ${saved[item.id] ? "checked" : ""} />
-          <span>${item.label}</span>
-        </label>
-      `).join("");
-
-      wrap.querySelectorAll("input").forEach(inp => {
-        inp.addEventListener("change", () => {
-          saved[inp.dataset.id] = inp.checked;
-          try { localStorage.setItem("hexx_checklist", JSON.stringify(saved)); } catch {}
-          inp.closest(".check-item").classList.toggle("done", inp.checked);
-        });
-      });
-    }
-
-    const CASTELO = [
-      { de: 19, req: "Quartel nv. 19 + edifício da facção nv. 19", mf: 38, moedas: 7.6, dias: 5.4 },
-      { de: 20, req: "Fortaleza da Aliança nv. 20 + Torre de Estudos 1 nv. 20", mf: 53, moedas: 10.6, dias: 7.1 },
-      { de: 21, req: "Quartel nv. 21 + edifício da facção nv. 21", mf: 69, moedas: 13.8, dias: 9.2 },
-      { de: 22, req: "Fortaleza da Aliança nv. 22 + Torre de Estudos 1 nv. 22", mf: 90, moedas: 18, dias: 11.9 },
-      { de: 23, req: "Quartel nv. 23 + edifício da facção nv. 23", mf: 120, moedas: 24, dias: 15.5 },
-      { de: 24, req: "Fortaleza da Aliança nv. 24 + Torre de Estudos 1 nv. 24", mf: 150, moedas: 30, dias: 20.1 },
-      { de: 25, req: "Quartel nv. 25 + edifício da facção nv. 25", mf: 200, moedas: 40, dias: 26.2 },
-      { de: 26, req: "Fortaleza da Aliança nv. 26 + Torre de Estudos 1 nv. 26", mf: 260, moedas: 52, dias: 34 },
-      { de: 27, req: "Quartel nv. 27 + edifício da facção nv. 27", mf: 340, moedas: 68, dias: 47.6 },
-      { de: 28, req: "Fortaleza da Aliança nv. 28 + Torre de Estudos 1 nv. 28", mf: 440, moedas: 88, dias: 66.7 },
-      { de: 29, req: "Quartel nv. 29 + edifício da facção nv. 29", mf: 570, moedas: 114, dias: 93.4 }
-    ];
-
-    function renderCastelo() {
-      const fmt = n => n.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
-      document.getElementById("castle-table").innerHTML =
-        "<thead><tr><th>Upgrade</th><th>Edifícios exigidos</th><th>Madeira e comida</th><th>Moedas</th><th>Dias</th></tr></thead><tbody>" +
-        CASTELO.map(r => `<tr><td class="up">${r.de} → ${r.de + 1}</td><td>${r.req}</td><td>${fmt(r.mf)} M</td><td>${fmt(r.moedas)} M</td><td>${fmt(r.dias)}</td></tr>`).join("") +
-        "</tbody>";
-      const sum = k => CASTELO.reduce((a, r) => a + r[k], 0);
-      document.getElementById("castle-totals").innerHTML = [
-        [fmt(sum("mf") / 1000) + " bi", "madeira e comida (cada) de 19 a 30"],
-        [fmt(sum("moedas")) + " M", "moedas de 19 a 30"],
-        [fmt(sum("dias")) + " dias", "tempo base somado, sem bônus"]
-      ].map(([v, l]) => `<div class="day-card stat"><strong>${v}</strong><span>${l}</span></div>`).join("");
-    }
-
-    function renderNovato() {
-      let saved = {};
-      try { saved = JSON.parse(localStorage.getItem("hexx_novato") || "{}") || {}; } catch {}
-      const wrap = document.getElementById("novato-checklist");
-      const bar = document.getElementById("novato-bar");
-      const update = () => { bar.style.width = (NOVATO_ITEMS.filter(i => saved[i.id]).length / NOVATO_ITEMS.length * 100) + "%"; };
-      wrap.innerHTML = NOVATO_ITEMS.map(item => `
+      try { saved = JSON.parse(localStorage.getItem(storageKey) || "{}") || {}; } catch {}
+      const wrap = document.getElementById(wrapId);
+      wrap.innerHTML = items.map(item => `
         <label class="check-item ${saved[item.id] ? "done" : ""}">
           <input type="checkbox" data-id="${item.id}" ${saved[item.id] ? "checked" : ""} />
           <span>${escapeHTML(item.label)}</span>
@@ -1008,12 +1466,42 @@
       wrap.querySelectorAll("input").forEach(inp => {
         inp.addEventListener("change", () => {
           saved[inp.dataset.id] = inp.checked;
-          try { localStorage.setItem("hexx_novato", JSON.stringify(saved)); } catch {}
+          try { localStorage.setItem(storageKey, JSON.stringify(saved)); } catch {}
           inp.closest(".check-item").classList.toggle("done", inp.checked);
-          update();
+          if (onChange) onChange(saved);
         });
       });
-      update();
+      if (onChange) onChange(saved);
+    }
+
+    function renderChecklist() {
+      renderCheckGroup("offline-checklist", CHECK[LANG], "hexx_checklist");
+    }
+
+    function renderNovato() {
+      const bar = document.getElementById("novato-bar");
+      const items = NOVATO[LANG];
+      renderCheckGroup("novato-checklist", items, "hexx_novato", saved => {
+        bar.style.width = (items.filter(i => saved[i.id]).length / items.length * 100) + "%";
+      });
+    }
+
+    function renderCastelo() {
+      const u = ui();
+      const fmt = n => n.toLocaleString(u.locale, { maximumFractionDigits: 1 });
+      const reqText = de => (de + 1) % 2 === 0
+        ? `${u.barracks} ${u.lv} ${de} + ${u.faction} ${u.lv} ${de}`
+        : `${u.keep} ${u.lv} ${de} + ${u.tower} ${u.lv} ${de}`;
+      document.getElementById("castle-table").innerHTML =
+        `<thead><tr><th>${u.tUpgrade}</th><th>${u.tBuildings}</th><th>${u.tWoodFood}</th><th>${u.tCoins}</th><th>${u.tDays}</th></tr></thead><tbody>` +
+        CASTELO.map(r => `<tr><td class="up">${r.de} → ${r.de + 1}</td><td>${reqText(r.de)}</td><td>${fmt(r.mf)} M</td><td>${fmt(r.moedas)} M</td><td>${fmt(r.dias)}</td></tr>`).join("") +
+        "</tbody>";
+      const sum = k => CASTELO.reduce((a, r) => a + r[k], 0);
+      document.getElementById("castle-totals").innerHTML = [
+        [fmt(sum("mf") / 1000) + u.bi, u.totWood],
+        [fmt(sum("moedas")) + " M", u.totCoins],
+        [fmt(sum("dias")) + u.days, u.totDays]
+      ].map(([v, l]) => `<div class="day-card stat"><strong>${v}</strong><span>${l}</span></div>`).join("");
     }
 
     function renderCouncil() {
@@ -1025,10 +1513,10 @@
     }
 
     function renderFilters() {
-      const cats = ["Todos", ...new Set((state.faq || []).map(f => f.categoria || "Geral"))];
+      const cats = [ALL, ...new Set((state.faq || []).map(f => f.categoria || "Geral"))];
       const wrap = document.getElementById("faq-filters");
       wrap.innerHTML = cats.map(c => `
-        <button class="pill ${c === activeCategory ? "active" : ""}" data-cat="${escapeHTML(c)}">${escapeHTML(c)}</button>
+        <button class="pill ${c === activeCategory ? "active" : ""}" data-cat="${escapeHTML(c)}">${escapeHTML(c === ALL ? ui().all : c)}</button>
       `).join("");
       wrap.querySelectorAll(".pill").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -1040,9 +1528,10 @@
     }
 
     function renderFAQ() {
+      const u = ui();
       const q = normalize(searchQuery);
       const filtered = (state.faq || []).filter(item => {
-        const matchCat = activeCategory === "Todos" || (item.categoria || "Geral") === activeCategory;
+        const matchCat = activeCategory === ALL || (item.categoria || "Geral") === activeCategory;
         const matchText = !q ||
           normalize(item.pergunta).includes(q) ||
           normalize(item.resposta).includes(q) ||
@@ -1052,7 +1541,7 @@
 
       const list = document.getElementById("faq-list");
       if (!filtered.length) {
-        list.innerHTML = `<div class="empty-state">Nenhuma resposta encontrada para "<strong>${escapeHTML(searchQuery)}</strong>". Tente outra palavra ou limpe os filtros.</div>`;
+        list.innerHTML = `<div class="empty-state">${u.noResult(escapeHTML(searchQuery))}</div>`;
         return;
       }
 
@@ -1063,7 +1552,7 @@
             <span class="faq-cat">${escapeHTML(item.categoria || "Geral")}</span>
           </div>
           <div class="faq-a">${escapeHTML(item.resposta)}</div>
-          <button class="copy-btn" data-idx="${idx}">Copiar resposta</button>
+          <button class="copy-btn" data-idx="${idx}">${u.copy}</button>
         </div>
       `).join("");
 
@@ -1071,7 +1560,7 @@
         btn.addEventListener("click", () => {
           const item = filtered[btn.dataset.idx];
           const text = `${item.pergunta}\n${item.resposta}`;
-          navigator.clipboard?.writeText(text).then(() => showToast("Resposta copiada!")).catch(() => showToast("Não foi possível copiar."));
+          navigator.clipboard?.writeText(text).then(() => showToast(ui().copied)).catch(() => showToast(ui().copyFail));
         });
       });
     }
@@ -1093,8 +1582,8 @@
 
     document.querySelectorAll("[data-quick]").forEach(btn => {
       btn.addEventListener("click", () => {
-        activeCategory = "Todos";
-        searchQuery = btn.dataset.quick;
+        activeCategory = ALL;
+        searchQuery = LANG === "en" ? (btn.dataset.quickEn || btn.dataset.quick) : btn.dataset.quick;
         searchInput.value = searchQuery;
         clearBtn.style.display = "block";
         renderFilters();
@@ -1102,29 +1591,40 @@
       });
     });
 
-    // Optional updates.json loader
+    function renderAll() {
+      buildState();
+      renderBase();
+      renderChecklist();
+      renderNovato();
+      renderCastelo();
+      renderCouncil();
+      renderFilters();
+      renderFAQ();
+    }
+
+    function setLang(l) {
+      LANG = l;
+      try { localStorage.setItem("hexx_lang", l); } catch {}
+      searchQuery = "";
+      searchInput.value = "";
+      clearBtn.style.display = "none";
+      activeCategory = ALL;
+      applyStatic();
+      renderAll();
+    }
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => setLang(btn.dataset.lang));
+    });
+
+    // Init: render with defaults, then load updates.json
+    applyStatic();
+    renderAll();
     fetch("updates.json", { cache: "no-store" })
       .then(r => r.ok ? r.json() : null)
-      .then(data => {
-        if (data) {
-          state = {
-            ...DEFAULT_DATA,
-            ...data,
-            calendario: data.calendario?.length ? data.calendario : DEFAULT_DATA.calendario,
-            faq: mergeFAQ(data.faq)
-          };
-        }
-      })
+      .then(data => { if (data) updates = data; })
       .catch(() => {})
-      .finally(() => {
-        renderBase();
-        renderChecklist();
-        renderNovato();
-        renderCastelo();
-        renderCouncil();
-        renderFilters();
-        renderFAQ();
-      });
+      .finally(renderAll);
+
   </script>
 </body>
 </html>
