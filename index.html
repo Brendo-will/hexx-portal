@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>[HEXX]GODSLAYERS — Portal do Clã | Reino #109</title>
+  <title>[HEXX]GODSLAYERS — Guia para Novos Jogadores | Reino #109</title>
   <style>
     :root {
       --bg: #0b0b0e;
@@ -380,6 +380,34 @@
       .badge-row { margin-left: 0; width: 100%; }
       .hero-title h1 { font-size: 1.22rem; }
     }
+
+    /* Guia do novato */
+    .lesson-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    .lesson {
+      text-align: left; font: inherit; cursor: pointer; color: var(--text);
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 14px; transition: 0.2s;
+    }
+    .lesson:hover { border-color: var(--gold-dark); background: var(--card-hover); }
+    .lesson strong { display: block; color: var(--gold); font-size: 0.95rem; margin-bottom: 2px; }
+    .lesson span { color: var(--muted); font-size: 0.82rem; }
+    .rank { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .rank:last-child { border-bottom: 0; }
+    .rank-tag {
+      flex-shrink: 0; min-width: 44px; text-align: center; font-weight: 800; font-size: 0.85rem;
+      color: #0b0b0e; background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      border-radius: 8px; padding: 4px 6px;
+    }
+    .rank h3 { margin-bottom: 2px !important; }
+    .council { display: flex; flex-wrap: wrap; gap: 8px; }
+    .council-item { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; }
+    .council-item strong { display: block; font-size: 0.92rem; }
+    .council-item span { color: var(--gold); font-size: 0.74rem; letter-spacing: 0.4px; text-transform: uppercase; }
+    .steps { padding-left: 20px; color: #ddd8ce; font-size: 0.92rem; }
+    .steps li { margin-bottom: 6px; }
+    .note { font-size: 0.8rem; color: var(--muted); border-left: 3px solid var(--gold-dark); padding-left: 10px; margin-top: 12px; }
+    .progress { height: 6px; border-radius: 99px; background: var(--border); overflow: hidden; margin: 6px 0 12px; }
+    .progress > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--gold-dark), var(--gold)); transition: width 0.25s; }
   </style>
 </head>
 <body>
@@ -396,7 +424,7 @@
       </div>
       <div class="hero-title">
         <h1>[HEXX]GODSLAYERS</h1>
-        <p>Portal Oficial da Aliança · Top Lords · Reino #109</p>
+        <p>Guia para novos jogadores · Reino #109</p>
       </div>
       <div class="badge-row">
         <span class="badge gold" id="today-badge">Carregando dia...</span>
@@ -407,17 +435,58 @@
 
   <div class="nav-wrap">
     <nav>
-      <button class="tab-btn active" data-tab="inicio">Início</button>
-      <button class="tab-btn" data-tab="calendario">Calendário VS</button>
+      <button class="tab-btn active" data-tab="comece">Comece aqui</button>
+      <button class="tab-btn" data-tab="cla">Nosso Clã</button>
       <button class="tab-btn" data-tab="guias">Guias</button>
-      <button class="tab-btn" data-tab="regras">Regras</button>
-      <button class="tab-btn" data-tab="faq">Assistente / FAQ</button>
+      <button class="tab-btn" data-tab="calendario">Duelo VS</button>
+      <button class="tab-btn" data-tab="inicio">Hoje</button>
+      <button class="tab-btn" data-tab="faq">Dúvidas / FAQ</button>
     </nav>
   </div>
 
   <main>
-    <!-- ABA INÍCIO -->
-    <section id="inicio" class="tab-panel active">
+    <!-- ABA COMECE AQUI -->
+    <section id="comece" class="tab-panel active">
+      <div class="card alert-banner">
+        <h2>Bem-vindo ao [HEXX]GODSLAYERS</h2>
+        <p>Este guia é para quem acabou de chegar. Em poucos minutos você entende como a aliança funciona, o que fazer a cada dia e onde tirar dúvidas. Ninguém nasce sabendo: pergunte no chat da aliança sempre que travar.</p>
+      </div>
+
+      <div class="card">
+        <h2>Escolha uma lição</h2>
+        <div class="lesson-grid">
+          <button class="lesson" data-goto="cla"><strong>Nosso Clã</strong><span>Ranks, regras e como convidar amigos</span></button>
+          <button class="lesson" data-goto="guias" data-open="g-rotina"><strong>Rotina diária</strong><span>O que fazer todo dia ao abrir o jogo</span></button>
+          <button class="lesson" data-goto="calendario"><strong>Duelo da Aliança (VS)</strong><span>O que guardar para cada dia da semana</span></button>
+          <button class="lesson" data-goto="guias" data-open="g-mina"><strong>Mina de Ouro</strong><span>A batalha semanal 20 contra 20</span></button>
+          <button class="lesson" data-goto="guias" data-open="g-herois"><strong>Heróis e esquadrões</strong><span>Quem usar e onde posicionar</span></button>
+          <button class="lesson" data-goto="guias" data-open="g-itens"><strong>Itens e recursos</strong><span>Aceleradores, baús e proteção</span></button>
+          <button class="lesson" data-goto="guias" data-open="g-presentes"><strong>Presente da aliança</strong><span>Resgate diário e ajudas</span></button>
+          <button class="lesson" data-goto="faq"><strong>Dúvidas / FAQ</strong><span>Pesquise e copie a resposta</span></button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Sua primeira semana</h2>
+        <p class="muted">Marque o que já fez. O progresso fica salvo no seu navegador.</p>
+        <div class="progress"><i id="novato-bar"></i></div>
+        <div id="novato-checklist"></div>
+      </div>
+
+      <div class="card">
+        <h2>As cinco regras de ouro do recruta</h2>
+        <ol class="steps">
+          <li><strong>Vida real primeiro.</strong> Ficar offline não é problema. Família, trabalho e sono vêm antes do jogo.</li>
+          <li><strong>Leia antes de agir.</strong> As ordens da liderança chegam pelo chat, pelo correio e pelos avisos da aliança.</li>
+          <li><strong>Ajude e peça ajuda.</strong> Clique em Ajuda da Aliança todos os dias.</li>
+          <li><strong>Guarde para o dia certo.</strong> Aceleradores e itens rendem mais no tema certo do VS.</li>
+          <li><strong>Pergunte.</strong> Nenhuma dúvida é boba. Os líderes preferem explicar a ver você perdido.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ABA HOJE -->
+    <section id="inicio" class="tab-panel">
       <div class="card alert-banner">
         <h2>Aviso da Semana</h2>
         <p id="weekly-notice">Foco no Duelo da Aliança (VS). Evitem ataques a alianças com pacto de não agressão (NAP) no Reino #109. Cerco à Capital na sexta-feira!</p>
@@ -446,7 +515,7 @@
     <!-- ABA CALENDÁRIO VS -->
     <section id="calendario" class="tab-panel">
       <div class="card">
-        <h2>Ciclo do Duelo da Aliança (VS)</h2>
+        <h2>Duelo da Aliança (VS): o que fazer em cada dia</h2>
         <p class="muted" style="margin-bottom:14px;">O dia atual fica destacado em dourado. Os pontos seguem o formato padrão (1 pt na segunda, 2 pts de terça a sexta e 4 pts no sábado).</p>
         <div class="grid-3" id="calendar-grid"></div>
       </div>
@@ -501,11 +570,98 @@
             </ul>
           </div>
         </details>
+
+        <details class="guide" id="g-rotina">
+          <summary>Rotina diária para crescer rápido</summary>
+          <div class="guide-body">
+            <ol class="steps">
+              <li><strong>Ao abrir o jogo:</strong> leia o correio, os avisos e o chat da aliança. As ordens chegam por ali primeiro.</li>
+              <li><strong>Aliança:</strong> resgate seu presente e clique em Ajuda da Aliança.</li>
+              <li><strong>Filas:</strong> nunca deixe a fila de construção ou de pesquisa parada. Se vai ficar offline, coloque algo longo.</li>
+              <li><strong>Tema do dia:</strong> confira a aba <em>Hoje</em> e use os aceleradores certos para o Duelo VS.</li>
+              <li><strong>Antes de sair:</strong> esvazie o Hospital, mande as marchas para coleta e ative o Escudo de Paz se estiver acumulando recursos.</li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="guide" id="g-herois">
+          <summary>Heróis: quem usar e onde posicionar</summary>
+          <div class="guide-body">
+            <ul>
+              <li><strong>Um esquadrão de cada vez:</strong> invista primeiro nos 5 titulares. Espalhar EXP em muitos heróis atrasa todo mundo.</li>
+              <li><strong>Linha de frente:</strong> Tanques (ícone de escudo) absorvem dano.</li>
+              <li><strong>Linha de trás:</strong> heróis de dano (espada ou arco) e de suporte (cruz).</li>
+              <li><strong>Facção:</strong> heróis da mesma facção dão bônus à marcha inteira.</li>
+              <li><strong>Quando investir:</strong> fragmentos, EXP e bilhetes de recrutamento rendem mais na quinta, dia de Desenvolvimento de Herói.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="guide" id="g-itens">
+          <summary>Itens, recursos e proteção</summary>
+          <div class="guide-body">
+            <ul>
+              <li><strong>Aceleradores:</strong> separe por tipo (construção, pesquisa, treino e universais) e use no dia do VS correspondente.</li>
+              <li><strong>Baús de escolha fechados:</strong> recursos guardados em caixas fechadas não podem ser saqueados. Abra só na hora de usar.</li>
+              <li><strong>Gemas:</strong> antes de gastar, pergunte se acelera seu próximo Castelo, se pontua em evento ativo e se não dá para conseguir de graça.</li>
+              <li><strong>Escudo de Paz:</strong> use quando for ficar offline com muito recurso acumulado.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="guide" id="g-presentes">
+          <summary>Presente da aliança e ajudas</summary>
+          <div class="guide-body">
+            <ul>
+              <li><strong>Resgate todo dia:</strong> o nível do presente sobe com os resgates dos membros, e todos ganham mais.</li>
+              <li><strong>Ajuda da Aliança:</strong> clique antes de acelerar. Cada ajuda reduz o tempo da obra ou pesquisa dos colegas.</li>
+              <li><strong>Correio:</strong> recompensas e avisos importantes chegam por lá. Abra com frequência.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="guide" id="g-mina">
+          <summary>Conquista da Mina de Ouro (batalha semanal 20 x 20)</summary>
+          <div class="guide-body">
+            <ul>
+              <li><strong>O que é:</strong> batalha semanal entre duas alianças. Vence quem tiver mais pontos de campo de batalha, controlando edifícios.</li>
+              <li><strong>Quem joga:</strong> 20 titulares e 10 reservas, escolhidos por um R4 ou R5. Avise a liderança na inscrição se pode participar.</li>
+              <li><strong>Sem mortes:</strong> os soldados não morrem. Os feridos recuperam depois da batalha.</li>
+              <li><strong>Requisitos:</strong> aliança entre as 32 mais poderosas do reino e com pelo menos 7 dias; castelo nível 15 ou mais, fora da Zona Morta da Capital.</li>
+              <li><strong>No dia:</strong> leia o plano de batalha no correio, fique na zona segura durante a preparação e siga quem estiver chamando.</li>
+            </ul>
+            <p class="note">Informações de guias de fãs. Confirme os detalhes e o horário com a liderança.</p>
+          </div>
+        </details>
       </div>
     </section>
 
-    <!-- ABA REGRAS -->
-    <section id="regras" class="tab-panel">
+    <!-- ABA NOSSO CLÃ -->
+    <section id="cla" class="tab-panel">
+      <div class="card" id="council-card" style="display:none;">
+        <h2>O Conselho</h2>
+        <div class="council" id="council-list"></div>
+      </div>
+
+      <div class="card">
+        <h2>Ranks da aliança</h2>
+        <div class="rank"><span class="rank-tag">R5</span><div><h3 style="color:var(--gold)">Líder</h3><p class="muted">Conduz a aliança e fala em nome do clã no reino.</p></div></div>
+        <div class="rank"><span class="rank-tag">R4</span><div><h3 style="color:var(--gold)">Oficiais</h3><p class="muted">Cuidam de diplomacia, território, eventos e recrutamento.</p></div></div>
+        <div class="rank"><span class="rank-tag">R3</span><div><h3 style="color:var(--gold)">Núcleo ativo</h3><p class="muted">Membros confiáveis, presentes nas competições.</p></div></div>
+        <div class="rank"><span class="rank-tag">R2</span><div><h3 style="color:var(--gold)">Membros</h3><p class="muted">Já provaram seu valor e continuam crescendo.</p></div></div>
+        <div class="rank"><span class="rank-tag">R1</span><div><h3 style="color:var(--gold)">Recrutas</h3><p class="muted">Recém-chegados. Aprendam o básico, leiam os avisos e perguntem à vontade.</p></div></div>
+      </div>
+
+      <div class="card">
+        <h2>Convide um amigo</h2>
+        <p class="muted" style="margin-bottom:8px;">Somente R4 e R5 podem compartilhar o link de convite. Se você é R1 a R3, peça a um oficial para postar.</p>
+        <ol class="steps">
+          <li>Abra a tela de Aliança e toque em Configurações (ícone de engrenagem).</li>
+          <li>Toque em Link de Convite, na coluna da esquerda, em Permissões.</li>
+          <li>Escreva uma mensagem curta e envie no chat Mundial ou em Inglês. Ambos são gratuitos.</li>
+        </ol>
+      </div>
+
       <div class="card">
         <h2>Regras do Clã & Convivência no Reino #109</h2>
         <div class="grid-2">
@@ -556,7 +712,7 @@
   </main>
 
   <footer>
-    Portal comunitário [HEXX]GODSLAYERS · Reino #109 · Feito para consulta rápida no celular.
+    Guia comunitário [HEXX]GODSLAYERS · Reino #109 · Feito para consulta rápida no celular. Conteúdo de fãs, não oficial.
   </footer>
 
   <div id="toast">Resposta copiada!</div>
@@ -607,17 +763,38 @@
       { id: "bau", label: "Baús de escolha mantidos fechados na mochila" }
     ];
 
+    const NOVATO_ITEMS = [
+      { id: "chat", label: "Entrar no chat da aliança e me apresentar" },
+      { id: "correio", label: "Ler o correio e os avisos da aliança" },
+      { id: "presente", label: "Resgatar o presente da aliança" },
+      { id: "ajuda", label: "Clicar em Ajuda da Aliança" },
+      { id: "esquadrao", label: "Escolher meu esquadrão principal" },
+      { id: "vs", label: "Conferir o tema do dia do Duelo VS" },
+      { id: "offline", label: "Esvaziar o Hospital e ativar o Escudo antes de sair" },
+      { id: "cla", label: "Ler a aba Nosso Clã" }
+    ];
+
     let state = { ...DEFAULT_DATA };
     let activeCategory = "Todos";
     let searchQuery = "";
 
     // Tabs
+    function activateTab(name) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === name));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
     document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => activateTab(btn.dataset.tab));
+    });
+    document.querySelectorAll("[data-goto]").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(btn.dataset.tab).classList.add("active");
+        activateTab(btn.dataset.goto);
+        const target = btn.dataset.open && document.getElementById(btn.dataset.open);
+        if (target) {
+          target.open = true;
+          setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
+        }
       });
     });
 
@@ -697,6 +874,37 @@
           inp.closest(".check-item").classList.toggle("done", inp.checked);
         });
       });
+    }
+
+    function renderNovato() {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem("hexx_novato") || "{}") || {}; } catch {}
+      const wrap = document.getElementById("novato-checklist");
+      const bar = document.getElementById("novato-bar");
+      const update = () => { bar.style.width = (NOVATO_ITEMS.filter(i => saved[i.id]).length / NOVATO_ITEMS.length * 100) + "%"; };
+      wrap.innerHTML = NOVATO_ITEMS.map(item => `
+        <label class="check-item ${saved[item.id] ? "done" : ""}">
+          <input type="checkbox" data-id="${item.id}" ${saved[item.id] ? "checked" : ""} />
+          <span>${escapeHTML(item.label)}</span>
+        </label>
+      `).join("");
+      wrap.querySelectorAll("input").forEach(inp => {
+        inp.addEventListener("change", () => {
+          saved[inp.dataset.id] = inp.checked;
+          try { localStorage.setItem("hexx_novato", JSON.stringify(saved)); } catch {}
+          inp.closest(".check-item").classList.toggle("done", inp.checked);
+          update();
+        });
+      });
+      update();
+    }
+
+    function renderCouncil() {
+      const list = Array.isArray(state.conselho) ? state.conselho.filter(m => m && m.nome) : [];
+      document.getElementById("council-card").style.display = list.length ? "block" : "none";
+      document.getElementById("council-list").innerHTML = list.map(m => `
+        <div class="council-item"><strong>${escapeHTML(m.nome)}</strong><span>${escapeHTML(m.cargo || "")}</span></div>
+      `).join("");
     }
 
     function renderFilters() {
@@ -794,6 +1002,8 @@
       .finally(() => {
         renderBase();
         renderChecklist();
+        renderNovato();
+        renderCouncil();
         renderFilters();
         renderFAQ();
       });
