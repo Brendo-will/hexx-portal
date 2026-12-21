@@ -37,8 +37,8 @@
     /* Header */
     .hero {
       border-bottom: 1px solid var(--border);
-      background: linear-gradient(180deg, rgba(185, 28, 28, 0.16) 0%, rgba(11, 11, 14, 0.96) 100%);
-      padding: 20px 16px 18px;
+      background: linear-gradient(180deg, rgba(11, 11, 14, 0.15) 0%, rgba(11, 11, 14, 0.92) 100%), url("bg-hero.svg") center / cover no-repeat;
+      padding: 34px 16px 26px;
     }
     .hero-inner {
       max-width: 980px;
@@ -540,7 +540,7 @@
           <div class="guide-body">
             <ul>
               <li><strong>1. Castelo primeiro:</strong> ele define o limite de nível dos heróis e libera o resto. Abra o painel de upgrade para ver o que falta.</li>
-              <li><strong>2. Edifícios exigidos:</strong> a partir do castelo 10, níveis pares pedem Barracks e o edifício de facção; níveis ímpares pedem Alliance Keep e Scholar Tower I, sempre um nível abaixo do alvo.</li>
+              <li><strong>2. Edifícios exigidos:</strong> a partir do castelo 10, níveis pares pedem Quartel e o edifício da facção; níveis ímpares pedem Fortaleza da Aliança e Torre de Estudos 1, sempre um nível abaixo do alvo.</li>
               <li><strong>3. Produção de recursos:</strong> suba o suficiente para pagar o próximo castelo.</li>
               <li><strong>Dica:</strong> subir todos os edifícios por igual é o caminho mais lento. Veja a aba <em>Castelo 20–30</em> para o plano completo.</li>
             </ul>
@@ -655,10 +655,10 @@
       <div class="card">
         <h2>A regra simples dos requisitos</h2>
         <ul class="steps" style="list-style:none; padding-left:0;">
-          <li><strong>Castelo par (20, 22, 24…):</strong> Barracks + edifício de facção (Tribe Forge, Legion Bastion ou Ranger Retreat), um nível abaixo do alvo.</li>
-          <li><strong>Castelo ímpar (21, 23, 25…):</strong> Alliance Keep + Scholar Tower I, um nível abaixo do alvo.</li>
+          <li><strong>Castelo par (20, 22, 24…):</strong> Quartel + edifício da sua facção (Forja da Tribo, Bastião da Legião ou Retiro dos Patrulheiros), um nível abaixo do alvo.</li>
+          <li><strong>Castelo ímpar (21, 23, 25…):</strong> Fortaleza da Aliança + Torre de Estudos 1, um nível abaixo do alvo.</li>
         </ul>
-        <p class="note">Exemplo: para ir de 20 para 21 você precisa de Alliance Keep 20 e Scholar Tower I 20. Se estiverem no 19, essas obras entram no seu orçamento antes.</p>
+        <p class="note">Exemplo: para ir de 20 para 21 você precisa de Fortaleza da Aliança nv. 20 e Torre de Estudos 1 nv. 20. Se estiverem no 19, essas obras entram no seu orçamento antes.</p>
       </div>
 
       <div class="card">
@@ -966,17 +966,17 @@
     }
 
     const CASTELO = [
-      { de: 19, req: "Barracks 19 + facção 19", mf: 38, moedas: 7.6, dias: 5.4 },
-      { de: 20, req: "Alliance Keep 20 + Scholar Tower I 20", mf: 53, moedas: 10.6, dias: 7.1 },
-      { de: 21, req: "Barracks 21 + facção 21", mf: 69, moedas: 13.8, dias: 9.2 },
-      { de: 22, req: "Alliance Keep 22 + Scholar Tower I 22", mf: 90, moedas: 18, dias: 11.9 },
-      { de: 23, req: "Barracks 23 + facção 23", mf: 120, moedas: 24, dias: 15.5 },
-      { de: 24, req: "Alliance Keep 24 + Scholar Tower I 24", mf: 150, moedas: 30, dias: 20.1 },
-      { de: 25, req: "Barracks 25 + facção 25", mf: 200, moedas: 40, dias: 26.2 },
-      { de: 26, req: "Alliance Keep 26 + Scholar Tower I 26", mf: 260, moedas: 52, dias: 34 },
-      { de: 27, req: "Barracks 27 + facção 27", mf: 340, moedas: 68, dias: 47.6 },
-      { de: 28, req: "Alliance Keep 28 + Scholar Tower I 28", mf: 440, moedas: 88, dias: 66.7 },
-      { de: 29, req: "Barracks 29 + facção 29", mf: 570, moedas: 114, dias: 93.4 }
+      { de: 19, req: "Quartel nv. 19 + edifício da facção nv. 19", mf: 38, moedas: 7.6, dias: 5.4 },
+      { de: 20, req: "Fortaleza da Aliança nv. 20 + Torre de Estudos 1 nv. 20", mf: 53, moedas: 10.6, dias: 7.1 },
+      { de: 21, req: "Quartel nv. 21 + edifício da facção nv. 21", mf: 69, moedas: 13.8, dias: 9.2 },
+      { de: 22, req: "Fortaleza da Aliança nv. 22 + Torre de Estudos 1 nv. 22", mf: 90, moedas: 18, dias: 11.9 },
+      { de: 23, req: "Quartel nv. 23 + edifício da facção nv. 23", mf: 120, moedas: 24, dias: 15.5 },
+      { de: 24, req: "Fortaleza da Aliança nv. 24 + Torre de Estudos 1 nv. 24", mf: 150, moedas: 30, dias: 20.1 },
+      { de: 25, req: "Quartel nv. 25 + edifício da facção nv. 25", mf: 200, moedas: 40, dias: 26.2 },
+      { de: 26, req: "Fortaleza da Aliança nv. 26 + Torre de Estudos 1 nv. 26", mf: 260, moedas: 52, dias: 34 },
+      { de: 27, req: "Quartel nv. 27 + edifício da facção nv. 27", mf: 340, moedas: 68, dias: 47.6 },
+      { de: 28, req: "Fortaleza da Aliança nv. 28 + Torre de Estudos 1 nv. 28", mf: 440, moedas: 88, dias: 66.7 },
+      { de: 29, req: "Quartel nv. 29 + edifício da facção nv. 29", mf: 570, moedas: 114, dias: 93.4 }
     ];
 
     function renderCastelo() {

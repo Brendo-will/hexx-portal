@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#140d12"/>
+      <stop offset="0.55" stop-color="#3a1c1c"/>
+      <stop offset="1" stop-color="#8a4a22"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.78" r="0.5">
+      <stop offset="0" stop-color="#f5b942" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#f5b942" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5c4a58"/>
+      <stop offset="1" stop-color="#2a1d26"/>
+    </linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f2a30"/>
+      <stop offset="1" stop-color="#17141a"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3e3cf" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#f3e3cf" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#f3e3cf" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="420" fill="url(#sky)"/>
+  <rect width="1600" height="420" fill="url(#glow)"/>
+  <!-- montanhas distantes com neve -->
+  <path d="M0 300 L120 190 L190 235 L320 120 L430 230 L520 170 L640 260 L780 140 L900 250 L1020 160 L1140 240 L1290 110 L1400 220 L1500 175 L1600 250 L1600 420 L0 420Z" fill="url(#far)"/>
+  <path d="M320 120 L282 160 L305 154 L322 176 L340 152 L362 162Z M780 140 L744 180 L768 174 L782 196 L800 172 L822 182Z M1290 110 L1250 158 L1276 150 L1292 176 L1312 148 L1336 160Z" fill="#f3e3cf" opacity="0.8"/>
+  <!-- neblina -->
+  <ellipse cx="400" cy="270" rx="420" ry="26" fill="url(#mist)"/>
+  <ellipse cx="1180" cy="258" rx="460" ry="24" fill="url(#mist)"/>
+  <!-- encostas medias -->
+  <path d="M0 340 L110 270 L240 320 L380 250 L520 330 L700 300 L900 350 L1100 290 L1260 335 L1420 265 L1600 330 L1600 420 L0 420Z" fill="url(#mid)"/>
+  <!-- vale, rio e salao -->
+  <path d="M0 380 Q400 345 800 372 T1600 366 L1600 420 L0 420Z" fill="#0e0c11"/>
+  <path d="M760 420 Q790 392 820 380 Q860 368 900 360" stroke="#f5b942" stroke-opacity="0.35" stroke-width="4" fill="none"/>
+  <g fill="#0b0a0e" transform="translate(1010 340)">
+    <path d="M0 40 L0 22 L26 4 L52 22 L52 40Z"/>
+    <path d="M-6 22 L26 0 L58 22 L52 24 L26 8 L0 24Z"/>
+  </g>
+  <rect y="400" width="1600" height="20" fill="#0b0b0e"/>
+</svg>
