@@ -406,6 +406,13 @@
     .steps { padding-left: 20px; color: #ddd8ce; font-size: 0.92rem; }
     .steps li { margin-bottom: 6px; }
     .note { font-size: 0.8rem; color: var(--muted); border-left: 3px solid var(--gold-dark); padding-left: 10px; margin-top: 12px; }
+    .tbl { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 520px; }
+    .tbl th { text-align: left; color: var(--gold); font-weight: 700; padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    .tbl td { padding: 8px 10px; border-bottom: 1px solid var(--border); color: #ddd8ce; }
+    .tbl tr:last-child td { border-bottom: 0; }
+    .tbl td.up { color: var(--gold); font-weight: 700; white-space: nowrap; }
+    .stat strong { display: block; color: var(--gold); font-size: 1.25rem; }
+    .stat span { color: var(--muted); font-size: 0.8rem; }
     .progress { height: 6px; border-radius: 99px; background: var(--border); overflow: hidden; margin: 6px 0 12px; }
     .progress > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--gold-dark), var(--gold)); transition: width 0.25s; }
   </style>
@@ -438,6 +445,7 @@
       <button class="tab-btn active" data-tab="comece">Comece aqui</button>
       <button class="tab-btn" data-tab="cla">Nosso Clã</button>
       <button class="tab-btn" data-tab="guias">Guias</button>
+      <button class="tab-btn" data-tab="castelo">Castelo 20–30</button>
       <button class="tab-btn" data-tab="calendario">Duelo VS</button>
       <button class="tab-btn" data-tab="inicio">Hoje</button>
       <button class="tab-btn" data-tab="faq">Dúvidas / FAQ</button>
@@ -457,6 +465,7 @@
         <div class="lesson-grid">
           <button class="lesson" data-goto="cla"><strong>Nosso Clã</strong><span>Ranks, regras e como convidar amigos</span></button>
           <button class="lesson" data-goto="guias" data-open="g-rotina"><strong>Rotina diária</strong><span>O que fazer todo dia ao abrir o jogo</span></button>
+          <button class="lesson" data-goto="castelo"><strong>Castelo 20 a 30</strong><span>Requisitos, custos e como chegar mais rápido</span></button>
           <button class="lesson" data-goto="calendario"><strong>Duelo da Aliança (VS)</strong><span>O que guardar para cada dia da semana</span></button>
           <button class="lesson" data-goto="guias" data-open="g-mina"><strong>Mina de Ouro</strong><span>A batalha semanal 20 contra 20</span></button>
           <button class="lesson" data-goto="guias" data-open="g-herois"><strong>Heróis e esquadrões</strong><span>Quem usar e onde posicionar</span></button>
@@ -530,10 +539,10 @@
           <summary>Ordem de Prioridade de Edifícios</summary>
           <div class="guide-body">
             <ul>
-              <li><strong>1. Salão Real (Castelo):</strong> libera novos níveis de herói, marcha e tropas.</li>
-              <li><strong>2. Torre do Estudioso:</strong> pré-requisito frequente do Salão Real e base para pesquisas.</li>
-              <li><strong>3. Quartéis e Hospital:</strong> essenciais para tropas mais fortes e proteção contra perdas.</li>
-              <li><strong>Dica:</strong> evite subir todos os edifícios por igual; priorize sempre os requisitos do próximo nível do Castelo.</li>
+              <li><strong>1. Castelo primeiro:</strong> ele define o limite de nível dos heróis e libera o resto. Abra o painel de upgrade para ver o que falta.</li>
+              <li><strong>2. Edifícios exigidos:</strong> a partir do castelo 10, níveis pares pedem Barracks e o edifício de facção; níveis ímpares pedem Alliance Keep e Scholar Tower I, sempre um nível abaixo do alvo.</li>
+              <li><strong>3. Produção de recursos:</strong> suba o suficiente para pagar o próximo castelo.</li>
+              <li><strong>Dica:</strong> subir todos os edifícios por igual é o caminho mais lento. Veja a aba <em>Castelo 20–30</em> para o plano completo.</li>
             </ul>
           </div>
         </details>
@@ -633,6 +642,86 @@
             <p class="note">Informações de guias de fãs. Confirme os detalhes e o horário com a liderança.</p>
           </div>
         </details>
+      </div>
+    </section>
+
+    <!-- ABA CASTELO 20-30 -->
+    <section id="castelo" class="tab-panel">
+      <div class="card alert-banner">
+        <h2>Manual de crescimento: Castelo 20 a 30</h2>
+        <p>Quanto maior o castelo, maior o limite de nível dos heróis (5 vezes o nível do castelo, segundo guias de jogadores). Por isso o castelo é o motor do crescimento. Os números abaixo são tempos e custos base, sem bônus de velocidade.</p>
+      </div>
+
+      <div class="card">
+        <h2>A regra simples dos requisitos</h2>
+        <ul class="steps" style="list-style:none; padding-left:0;">
+          <li><strong>Castelo par (20, 22, 24…):</strong> Barracks + edifício de facção (Tribe Forge, Legion Bastion ou Ranger Retreat), um nível abaixo do alvo.</li>
+          <li><strong>Castelo ímpar (21, 23, 25…):</strong> Alliance Keep + Scholar Tower I, um nível abaixo do alvo.</li>
+        </ul>
+        <p class="note">Exemplo: para ir de 20 para 21 você precisa de Alliance Keep 20 e Scholar Tower I 20. Se estiverem no 19, essas obras entram no seu orçamento antes.</p>
+      </div>
+
+      <div class="card">
+        <h2>Tabela de upgrades</h2>
+        <p class="muted" style="margin-bottom:10px;">Madeira e comida têm o mesmo valor (cada). Tempo em dias, sem bônus.</p>
+        <div style="overflow-x:auto;">
+          <table class="tbl" id="castle-table"></table>
+        </div>
+        <div class="grid-3" id="castle-totals" style="margin-top:14px;"></div>
+        <p class="note">Fonte: guias de comunidade que usam dados de jogadores. Os pontos 20→21, 25→26 e 29→30 batem entre duas fontes. Confira o custo exato no painel de upgrade do seu jogo.</p>
+      </div>
+
+      <div class="card">
+        <h2>Plano por fase</h2>
+        <div class="grid-3">
+          <div class="day-card">
+            <h3 style="color:var(--gold)">20 a 24 · Base</h3>
+            <p class="muted">Obras de 5 a 15 dias. Hora de montar a produção de recursos e emparelhar os edifícios exigidos. Comece o par do nível seguinte enquanto o castelo sobe.</p>
+          </div>
+          <div class="day-card">
+            <h3 style="color:var(--gold)">25 a 27 · Aceleração</h3>
+            <p class="muted">Obras de 20 a 34 dias. Os custos passam de 150 milhões de madeira. Pare de gastar recursos em coisas que não levam ao próximo castelo.</p>
+          </div>
+          <div class="day-card">
+            <h3 style="color:var(--gold)">28 a 30 · Reta final</h3>
+            <p class="muted">Obras de 47 a 93 dias. Aqui os aceleradores fazem a maior diferença. Planeje com meses de antecedência.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Como chegar mais rápido</h2>
+        <details class="guide" open>
+          <summary>Filas e construtores</summary>
+          <div class="guide-body"><ul>
+            <li><strong>Segunda fila de construção:</strong> um guia a chama de a melhor compra permanente. Se for gastar dinheiro ou gemas, é a primeira opção a considerar.</li>
+            <li><strong>Um construtor sempre no castelo:</strong> a cadeia do castelo define o limite dos heróis e libera tudo. Construtores extras trabalham na economia.</li>
+            <li><strong>Antecipe os requisitos:</strong> comece os edifícios do próximo castelo enquanto o atual sobe.</li>
+            <li><strong>Nunca deixe a fila vazia.</strong> Obras curtas quando você está online, obras longas antes de dormir.</li>
+          </ul></div>
+        </details>
+        <details class="guide">
+          <summary>Recursos: ganhe mais, perca menos</summary>
+          <div class="guide-body"><ul>
+            <li><strong>Produção suficiente:</strong> suba as fazendas e serrarias o bastante para pagar o próximo castelo, sem exagero.</li>
+            <li><strong>Moedas:</strong> a partir do castelo 7, custam cerca de um quinto da madeira. Confira antes de usar aceleradores.</li>
+            <li><strong>Esquadrões ociosos coletam:</strong> deixe as marchas coletando sempre que não estiverem em uso.</li>
+            <li><strong>Baús de recursos fechados:</strong> abra só na hora de pagar a obra. Fechados, não podem ser saqueados.</li>
+            <li><strong>Não suba tudo por igual:</strong> é o jeito mais lento de crescer. Priorize o que o castelo pede.</li>
+          </ul></div>
+        </details>
+        <details class="guide">
+          <summary>Aceleradores e gemas</summary>
+          <div class="guide-body"><ul>
+            <li><strong>Recursos antes de aceleradores:</strong> acelerar não adianta se faltar madeira ou moedas.</li>
+            <li><strong>Ajuda da Aliança primeiro:</strong> peça ajuda nas obras longas antes de gastar acelerador.</li>
+            <li><strong>Aceleradores de construção no dia 2 do Duelo VS (terça):</strong> é o tema do dia e rende pontos extras.</li>
+            <li><strong>Favor Real (Arquiteto ou Estudioso):</strong> dá um bônus curto de velocidade. Use em obras grandes.</li>
+            <li><strong>Gemas:</strong> evite gastar gemas só para terminar um timer.</li>
+            <li><strong>Eventos:</strong> alguns contam o início do upgrade e outros a conclusão. Leia as regras do evento antes de planejar. Um guia sugere começar obras longas no domingo para terminarem na terça.</li>
+          </ul></div>
+        </details>
+        <p class="note">Estas dicas vêm de guias de comunidade (dezembro de 2026). O jogo muda com frequência: confirme o que for importante com a liderança antes de gastar recursos raros.</p>
       </div>
     </section>
 
@@ -876,6 +965,34 @@
       });
     }
 
+    const CASTELO = [
+      { de: 19, req: "Barracks 19 + facção 19", mf: 38, moedas: 7.6, dias: 5.4 },
+      { de: 20, req: "Alliance Keep 20 + Scholar Tower I 20", mf: 53, moedas: 10.6, dias: 7.1 },
+      { de: 21, req: "Barracks 21 + facção 21", mf: 69, moedas: 13.8, dias: 9.2 },
+      { de: 22, req: "Alliance Keep 22 + Scholar Tower I 22", mf: 90, moedas: 18, dias: 11.9 },
+      { de: 23, req: "Barracks 23 + facção 23", mf: 120, moedas: 24, dias: 15.5 },
+      { de: 24, req: "Alliance Keep 24 + Scholar Tower I 24", mf: 150, moedas: 30, dias: 20.1 },
+      { de: 25, req: "Barracks 25 + facção 25", mf: 200, moedas: 40, dias: 26.2 },
+      { de: 26, req: "Alliance Keep 26 + Scholar Tower I 26", mf: 260, moedas: 52, dias: 34 },
+      { de: 27, req: "Barracks 27 + facção 27", mf: 340, moedas: 68, dias: 47.6 },
+      { de: 28, req: "Alliance Keep 28 + Scholar Tower I 28", mf: 440, moedas: 88, dias: 66.7 },
+      { de: 29, req: "Barracks 29 + facção 29", mf: 570, moedas: 114, dias: 93.4 }
+    ];
+
+    function renderCastelo() {
+      const fmt = n => n.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
+      document.getElementById("castle-table").innerHTML =
+        "<thead><tr><th>Upgrade</th><th>Edifícios exigidos</th><th>Madeira e comida</th><th>Moedas</th><th>Dias</th></tr></thead><tbody>" +
+        CASTELO.map(r => `<tr><td class="up">${r.de} → ${r.de + 1}</td><td>${r.req}</td><td>${fmt(r.mf)} M</td><td>${fmt(r.moedas)} M</td><td>${fmt(r.dias)}</td></tr>`).join("") +
+        "</tbody>";
+      const sum = k => CASTELO.reduce((a, r) => a + r[k], 0);
+      document.getElementById("castle-totals").innerHTML = [
+        [fmt(sum("mf") / 1000) + " bi", "madeira e comida (cada) de 19 a 30"],
+        [fmt(sum("moedas")) + " M", "moedas de 19 a 30"],
+        [fmt(sum("dias")) + " dias", "tempo base somado, sem bônus"]
+      ].map(([v, l]) => `<div class="day-card stat"><strong>${v}</strong><span>${l}</span></div>`).join("");
+    }
+
     function renderNovato() {
       let saved = {};
       try { saved = JSON.parse(localStorage.getItem("hexx_novato") || "{}") || {}; } catch {}
@@ -1003,6 +1120,7 @@
         renderBase();
         renderChecklist();
         renderNovato();
+        renderCastelo();
         renderCouncil();
         renderFilters();
         renderFAQ();
