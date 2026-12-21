@@ -18,3 +18,20 @@ Execute `python3 -m http.server 8000` na pasta do projeto e acesse http://localh
 O botão **PT | EN** no cabeçalho troca o idioma e guarda a escolha no navegador. Os textos fixos e os dados-base (calendário, FAQ, dicas, checklists) já estão nos dois idiomas dentro do `index.html`.
 
 Para o conteúdo semanal em inglês, use a chave `en` do `updates.json`, com as mesmas chaves do bloco principal (`avisoSemana`, `dicasDiarias`, `faq`, `calendario`, `conselho`). Se faltar, o modo inglês mostra o texto em português para `avisoSemana` e `dicasDiarias`, e o conteúdo-base em inglês para o resto.
+
+## Eventos do servidor
+A aba **Eventos** lê a lista `eventos` do `updates.json`. Datas em UTC (formato ISO), exibidas no fuso de quem abre o site, com contagem regressiva. Eventos encerrados há mais de 24 horas somem sozinhos. Exemplo:
+
+```json
+"eventos": [
+  {
+    "nome": "Duelo de Reinos",
+    "inicio": "2026-12-27T00:00:00Z",
+    "fim": "2026-12-31T23:59:00Z",
+    "descricao": "Servidor contra servidor.",
+    "guardar": "Aceleradores de tropas e cura",
+    "fonte": "Anúncio no jogo"
+  }
+]
+```
+Para inglês, repita a lista dentro de `en.eventos` com os textos traduzidos (as datas ficam iguais). Sem `en.eventos`, o modo inglês usa a lista em português.

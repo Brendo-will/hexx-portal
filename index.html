@@ -415,6 +415,14 @@
     .stat span { color: var(--muted); font-size: 0.8rem; }
     .lang-btn { cursor: pointer; font: inherit; font-size: 0.78rem; font-weight: 700; }
     .lang-btn.active { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #0b0b0e; border-color: var(--gold); }
+    .event { margin-bottom: 10px; }
+    .event.ended { opacity: 0.5; }
+    .event.live { border-color: var(--gold); }
+    .ev-status { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.4px; padding: 3px 8px; border-radius: 999px; background: var(--bg-elevated); color: var(--muted); border: 1px solid var(--border); white-space: nowrap; }
+    .event.live .ev-status { background: var(--gold); color: #0b0b0e; border-color: var(--gold); }
+    .event.soon .ev-status { color: var(--gold); border-color: var(--gold-dark); }
+    .ev-line { font-size: 0.84rem; color: #ddd8ce; margin-top: 6px; }
+    .ev-line b { color: var(--gold); }
     .progress { height: 6px; border-radius: 99px; background: var(--border); overflow: hidden; margin: 6px 0 12px; }
     .progress > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--gold-dark), var(--gold)); transition: width 0.25s; }
   </style>
@@ -451,6 +459,7 @@
       <button class="tab-btn" data-tab="guias">Guias</button>
       <button class="tab-btn" data-tab="castelo">Castelo 20–30</button>
       <button class="tab-btn" data-tab="calendario">Duelo VS</button>
+      <button class="tab-btn" data-tab="eventos">Eventos</button>
       <button class="tab-btn" data-tab="inicio">Hoje</button>
       <button class="tab-btn" data-tab="faq">Dúvidas / FAQ</button>
     </nav>
@@ -471,6 +480,7 @@
           <button class="lesson" data-goto="guias" data-open="g-rotina"><strong>Rotina diária</strong><span>O que fazer todo dia ao abrir o jogo</span></button>
           <button class="lesson" data-goto="castelo"><strong>Castelo 20 a 30</strong><span>Requisitos, custos e como chegar mais rápido</span></button>
           <button class="lesson" data-goto="calendario"><strong>Duelo da Aliança (VS)</strong><span>O que guardar para cada dia da semana</span></button>
+          <button class="lesson" data-goto="eventos"><strong>Eventos</strong><span>Ciclo semanal e eventos do servidor</span></button>
           <button class="lesson" data-goto="guias" data-open="g-mina"><strong>Mina de Ouro</strong><span>A batalha semanal 20 contra 20</span></button>
           <button class="lesson" data-goto="guias" data-open="g-herois"><strong>Heróis e esquadrões</strong><span>Quem usar e onde posicionar</span></button>
           <button class="lesson" data-goto="guias" data-open="g-itens"><strong>Itens e recursos</strong><span>Aceleradores, baús e proteção</span></button>
@@ -495,6 +505,33 @@
           <li><strong>Guarde para o dia certo.</strong> Aceleradores e itens rendem mais no tema certo do VS.</li>
           <li><strong>Pergunte.</strong> Nenhuma dúvida é boba. Os líderes preferem explicar a ver você perdido.</li>
         </ol>
+      </div>
+    </section>
+
+    <!-- ABA EVENTOS -->
+    <section id="eventos" class="tab-panel">
+      <div class="card">
+        <h2>Eventos do servidor</h2>
+        <p class="muted" style="margin-bottom:12px;">Atualizados pela liderança. Os horários aparecem no fuso do seu aparelho, com contagem regressiva.</p>
+        <div id="events-list" data-dyn></div>
+      </div>
+
+      <div class="card">
+        <h2>O ciclo semanal</h2>
+        <p class="muted" style="margin-bottom:12px;">Estes eventos se repetem toda semana. Os horários do jogo seguem o horário do servidor (UTC). Em Brasília, é UTC−3.</p>
+        <div style="overflow-x:auto;">
+          <table class="tbl">
+            <thead><tr><th>Evento</th><th>Quando</th><th>O que é</th></tr></thead>
+            <tbody>
+              <tr><td class="up">Duelo da Aliança (VS)</td><td>Segunda a sábado</td><td>Seis dias de pontuação, cada um com um tema. O sábado vale o dobro.</td></tr>
+              <tr><td class="up">Chefes Procurados (Tusk)</td><td>Durante a semana</td><td>Um chefe por dia. Veja o calendário na aba Duelo VS.</td></tr>
+              <tr><td class="up">Duelo de Reinos</td><td>Domingo a sexta (pontos) e sábado (Capital)</td><td>Servidor contra servidor, só em semanas específicas. Dura de 1 a 3 semanas, em grupos de 2 a 8 reinos.</td></tr>
+              <tr><td class="up">Cerco à Capital</td><td>Toda sexta</td><td>Luta dentro do seu reino pela Capital. É diferente do ataque de sábado do Duelo de Reinos.</td></tr>
+              <tr><td class="up">Race to Ace</td><td>Primeiros dias de um reino novo</td><td>Os guias tratam como prioridade. Confirme datas e regras no jogo.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Fonte: guias de comunidade (Packsify e LDShop, outubro a dezembro de 2026). Servidores diferentes podem ter datas diferentes. Confirme no calendário de eventos do jogo.</p>
       </div>
     </section>
 
@@ -1212,7 +1249,31 @@
   "Trocar de aliança": "Switch alliance",
   "Erros de iniciante": "Beginner mistakes",
   "Guia comunitário [HEXX]GODSLAYERS · Reino #109 · Feito para consulta rápida no celular. Conteúdo de fãs, não oficial.": "Community guide [HEXX]GODSLAYERS · Kingdom #109 · Made for quick reference on your phone. Fan content, not official.",
-  "Resposta copiada!": "Copied!"
+  "Resposta copiada!": "Copied!",
+  "Eventos": "Events",
+  "Ciclo semanal e eventos do servidor": "Weekly loop and server events",
+  "Eventos do servidor": "Server events",
+  "Atualizados pela liderança. Os horários aparecem no fuso do seu aparelho, com contagem regressiva.": "Updated by leadership. Times are shown in your device time zone, with a countdown.",
+  "O ciclo semanal": "The weekly loop",
+  "Estes eventos se repetem toda semana. Os horários do jogo seguem o horário do servidor (UTC). Em Brasília, é UTC−3.": "These events repeat every week. Game times follow server time (UTC). In Brasília, that is UTC−3.",
+  "Evento": "Event",
+  "Quando": "When",
+  "O que é": "What it is",
+  "Segunda a sábado": "Monday to Saturday",
+  "Seis dias de pontuação, cada um com um tema. O sábado vale o dobro.": "Six scoring days, each with a theme. Saturday counts double.",
+  "Chefes Procurados (Tusk)": "Wanted Bosses (Tusk)",
+  "Durante a semana": "During the week",
+  "Um chefe por dia. Veja o calendário na aba Duelo VS.": "One boss per day. See the calendar in the VS Duel tab.",
+  "Duelo de Reinos": "Kingdom Duel",
+  "Domingo a sexta (pontos) e sábado (Capital)": "Sunday to Friday (points) and Saturday (Capital)",
+  "Servidor contra servidor, só em semanas específicas. Dura de 1 a 3 semanas, em grupos de 2 a 8 reinos.": "Server vs server, only in specific weeks. Lasts 1 to 3 weeks, in groups of 2 to 8 kingdoms.",
+  "Cerco à Capital": "Capital Siege",
+  "Toda sexta": "Every Friday",
+  "Luta dentro do seu reino pela Capital. É diferente do ataque de sábado do Duelo de Reinos.": "A fight inside your kingdom for the Capital. It is different from Saturday's Kingdom Duel attack.",
+  "Race to Ace": "Race to Ace",
+  "Primeiros dias de um reino novo": "First days of a new kingdom",
+  "Os guias tratam como prioridade. Confirme datas e regras no jogo.": "Guides treat it as a priority. Confirm dates and rules in the game.",
+  "Fonte: guias de comunidade (Packsify e LDShop, outubro a dezembro de 2026). Servidores diferentes podem ter datas diferentes. Confirme no calendário de eventos do jogo.": "Source: community guides (Packsify and LDShop, October to December 2026). Different servers can have different dates. Confirm in the game's event calendar."
 };
 
     const UI = {
@@ -1227,7 +1288,9 @@
         totWood: "madeira e comida (cada) de 19 a 30", totCoins: "moedas de 19 a 30", totDays: "tempo base somado, sem bônus",
         bi: " bi", days: " dias", barracks: "Quartel", keep: "Fortaleza da Aliança", tower: "Torre de Estudos 1", faction: "edifício da facção", lv: "nv.",
         placeholder: "Ex.: aceleradores, saque, gemas, outro reino, trocar de aliança...", clear: "Limpar busca", alt: "Logo HEXX",
-        title: "[HEXX]GODSLAYERS — Guia para Novos Jogadores | Reino #109", locale: "pt-BR"
+        title: "[HEXX]GODSLAYERS — Guia para Novos Jogadores | Reino #109", locale: "pt-BR",
+        evNone: "Nenhum evento cadastrado agora. A liderança atualiza toda semana.", evLive: "EM ANDAMENTO", evSoon: "EM BREVE", evEnd: "ENCERRADO",
+        evStarts: "Começa em", evEnds: "Termina em", evSave: "Guarde", evSource: "Fonte", evFrom: "De", evTo: "até"
       },
       en: {
         all: "All", today: "TODAY", boss: "Boss", bossWanted: "Wanted Boss", vsValue: "VS value",
@@ -1240,7 +1303,9 @@
         totWood: "wood and food (each) from 19 to 30", totCoins: "coins from 19 to 30", totDays: "total base time, no bonuses",
         bi: " B", days: " days", barracks: "Barracks", keep: "Alliance Keep", tower: "Scholar Tower I", faction: "faction building", lv: "lv.",
         placeholder: "E.g.: speedups, raid, gems, other kingdom, switch alliance...", clear: "Clear search", alt: "HEXX logo",
-        title: "[HEXX]GODSLAYERS — New Player Guide | Kingdom #109", locale: "en-US"
+        title: "[HEXX]GODSLAYERS — New Player Guide | Kingdom #109", locale: "en-US",
+        evNone: "No events registered right now. Leadership updates this every week.", evLive: "LIVE", evSoon: "UPCOMING", evEnd: "ENDED",
+        evStarts: "Starts in", evEnds: "Ends in", evSave: "Save", evSource: "Source", evFrom: "From", evTo: "to"
       }
     };
 
@@ -1400,7 +1465,8 @@
             dicasDiarias: en.dicasDiarias ?? updates.dicasDiarias,
             calendario: en.calendario,
             faq: en.faq,
-            conselho: en.conselho ?? updates.conselho
+            conselho: en.conselho ?? updates.conselho,
+            eventos: en.eventos ?? updates.eventos
           };
         } else {
           const { en, ...rest } = updates;
@@ -1504,6 +1570,38 @@
       ].map(([v, l]) => `<div class="day-card stat"><strong>${v}</strong><span>${l}</span></div>`).join("");
     }
 
+    function fmtDur(ms) {
+      const min = Math.max(0, Math.floor(ms / 60000));
+      const d = Math.floor(min / 1440), h = Math.floor((min % 1440) / 60), m = min % 60;
+      return d > 0 ? `${d}d ${h}h` : (h > 0 ? `${h}h ${m}min` : `${m}min`);
+    }
+
+    function renderEvents() {
+      const u = ui();
+      const now = Date.now();
+      const fmtDate = t => new Date(t).toLocaleString(u.locale, { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", timeZoneName: "short" });
+      const list = (Array.isArray(state.eventos) ? state.eventos : [])
+        .map(e => ({ ...e, s: Date.parse(e.inicio), f: Date.parse(e.fim) }))
+        .filter(e => e && e.nome && !isNaN(e.s) && !isNaN(e.f) && e.f > now - 86400000)
+        .sort((a, b) => a.s - b.s);
+      const wrap = document.getElementById("events-list");
+      if (!list.length) { wrap.innerHTML = `<div class="empty-state">${u.evNone}</div>`; return; }
+      wrap.innerHTML = list.map(e => {
+        const st = now < e.s ? "soon" : (now < e.f ? "live" : "ended");
+        const label = st === "soon" ? u.evSoon : (st === "live" ? u.evLive : u.evEnd);
+        const count = st === "soon" ? `<b>${u.evStarts}:</b> ${fmtDur(e.s - now)}` : (st === "live" ? `<b>${u.evEnds}:</b> ${fmtDur(e.f - now)}` : "");
+        return `
+        <div class="day-card event ${st}">
+          <div class="day-head"><span class="day-name">${escapeHTML(e.nome)}</span><span class="ev-status">${label}</span></div>
+          ${e.descricao ? `<p class="muted">${escapeHTML(e.descricao)}</p>` : ""}
+          <p class="ev-line"><b>${u.evFrom}</b> ${escapeHTML(fmtDate(e.s))} <b>${u.evTo}</b> ${escapeHTML(fmtDate(e.f))}</p>
+          ${count ? `<p class="ev-line">${count}</p>` : ""}
+          ${e.guardar ? `<p class="ev-line"><b>${u.evSave}:</b> ${escapeHTML(e.guardar)}</p>` : ""}
+          ${e.fonte ? `<p class="ev-line" style="color:var(--muted);">${u.evSource}: ${escapeHTML(e.fonte)}</p>` : ""}
+        </div>`;
+      }).join("");
+    }
+
     function renderCouncil() {
       const list = Array.isArray(state.conselho) ? state.conselho.filter(m => m && m.nome) : [];
       document.getElementById("council-card").style.display = list.length ? "block" : "none";
@@ -1598,6 +1696,7 @@
       renderNovato();
       renderCastelo();
       renderCouncil();
+      renderEvents();
       renderFilters();
       renderFAQ();
     }
@@ -1615,6 +1714,8 @@
     document.querySelectorAll(".lang-btn").forEach(btn => {
       btn.addEventListener("click", () => setLang(btn.dataset.lang));
     });
+
+    setInterval(renderEvents, 60000);
 
     // Init: render with defaults, then load updates.json
     applyStatic();
