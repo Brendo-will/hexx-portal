@@ -63,7 +63,26 @@
         "pergunta": "Can I raid another kingdom?",
         "resposta": "Only during the official cross-server war windows (Kingdom Duel / KvK). Outside the event, only inside Kingdom #109."
       }
+    ],
+    "eventos": [
+      {
+        "nome": "Winter Festival",
+        "inicio": "2026-12-21T00:00:00Z",
+        "fim": "2027-01-04T00:00:00Z",
+        "descricao": "Hunt, Alliance Banquet, Winter Wheel and Winter Pass. The end time is based on the in-game countdown.",
+        "guardar": "Spend all your hunts before the end and do the Alliance Banquet every day.",
+        "fonte": "In-game event screen and fan guides (LDShop, TopLordsHQ)"
+      }
     ]
   },
-  "eventos": []
+  "eventos": [
+    {
+      "nome": "Festival de Inverno",
+      "inicio": "2026-12-21T00:00:00Z",
+      "fim": "2027-01-04T00:00:00Z",
+      "descricao": "Caçada, Banquete da Aliança, Roleta de Inverno e Passe de Inverno. O fim é calculado pelo cronômetro do jogo.",
+      "guardar": "Gaste todas as caçadas antes do fim e faça o Banquete da Aliança todo dia.",
+      "fonte": "Tela do evento no jogo e guias de fãs (LDShop, TopLordsHQ)"
+    }
+  ]
 }

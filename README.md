@@ -35,3 +35,6 @@ A aba **Eventos** lê a lista `eventos` do `updates.json`. Datas em UTC (formato
 ]
 ```
 Para inglês, repita a lista dentro de `en.eventos` com os textos traduzidos (as datas ficam iguais). Sem `en.eventos`, o modo inglês usa a lista em português.
+
+## Dia do jogo
+O jogo usa UTC como horário do servidor e o dia vira às 00:00 UTC (21h em Brasília). As abas **Hoje** e **Duelo VS** seguem o dia do jogo, não o do aparelho.

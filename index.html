@@ -481,6 +481,7 @@
           <button class="lesson" data-goto="castelo"><strong>Castelo 20 a 30</strong><span>Requisitos, custos e como chegar mais rápido</span></button>
           <button class="lesson" data-goto="calendario"><strong>Duelo da Aliança (VS)</strong><span>O que guardar para cada dia da semana</span></button>
           <button class="lesson" data-goto="eventos"><strong>Eventos</strong><span>Ciclo semanal e eventos do servidor</span></button>
+          <button class="lesson" data-goto="guias" data-open="g-inverno"><strong>Festival de Inverno</strong><span>Caçada, banquete e roleta</span></button>
           <button class="lesson" data-goto="guias" data-open="g-mina"><strong>Mina de Ouro</strong><span>A batalha semanal 20 contra 20</span></button>
           <button class="lesson" data-goto="guias" data-open="g-herois"><strong>Heróis e esquadrões</strong><span>Quem usar e onde posicionar</span></button>
           <button class="lesson" data-goto="guias" data-open="g-itens"><strong>Itens e recursos</strong><span>Aceleradores, baús e proteção</span></button>
@@ -546,6 +547,7 @@
         <h2>Resumo de Hoje (<span id="today-name-title" data-dyn>—</span>)</h2>
         <p id="today-summary" data-dyn style="font-size:0.96rem; margin-bottom:6px;"></p>
         <p class="muted" id="today-boss" data-dyn></p>
+        <p class="muted" style="margin-top:6px;">O dia do jogo muda às 00:00 UTC, que são 21h em Brasília.</p>
       </div>
 
       <div class="grid-2">
@@ -682,6 +684,18 @@
             </ul>
             <p class="note">Informações de guias de fãs. Confirme os detalhes e o horário com a liderança.</p>
           </div>
+        </details>
+
+        <details class="guide" id="g-inverno">
+          <summary>Festival de Inverno (evento atual)</summary>
+          <div class="guide-body"><ul>
+            <li><strong>Quando:</strong> começou em 21/12 às 00:00 UTC (21h do dia 20 em Brasília). Os resultados da Caçada saem no dia 14, quando a Caçada e a Cozinha fecham.</li>
+            <li><strong>Caçada:</strong> cada rodada gasta uma tentativa e dura 90 segundos. Gaste todas antes do fim, porque as sobras podem se perder.</li>
+            <li><strong>Banquete da Aliança:</strong> precisa estar em uma aliança. Cozinhe pratos (1.000 pontos de ingredientes cada) e resgate as recompensas do banquete todo dia.</li>
+            <li><strong>Roleta de Inverno:</strong> faça login todo dia para ganhar Sinos e girar a roleta. Ela dá Vales de Inverno para a loja.</li>
+            <li><strong>Loja de Inverno:</strong> tem uma skin de castelo e um efeito de castelo de Natal. Os preços ainda não foram confirmados.</li>
+          </ul>
+          <p class="note">Informações de guias de fãs (17/12/2026) e da tela do evento. Quantidades e preços ainda não são conhecidos. Confirme no jogo.</p></div>
         </details>
       </div>
     </section>
@@ -1273,7 +1287,23 @@
   "Race to Ace": "Race to Ace",
   "Primeiros dias de um reino novo": "First days of a new kingdom",
   "Os guias tratam como prioridade. Confirme datas e regras no jogo.": "Guides treat it as a priority. Confirm dates and rules in the game.",
-  "Fonte: guias de comunidade (Packsify e LDShop, outubro a dezembro de 2026). Servidores diferentes podem ter datas diferentes. Confirme no calendário de eventos do jogo.": "Source: community guides (Packsify and LDShop, October to December 2026). Different servers can have different dates. Confirm in the game's event calendar."
+  "Fonte: guias de comunidade (Packsify e LDShop, outubro a dezembro de 2026). Servidores diferentes podem ter datas diferentes. Confirme no calendário de eventos do jogo.": "Source: community guides (Packsify and LDShop, October to December 2026). Different servers can have different dates. Confirm in the game's event calendar.",
+  "Festival de Inverno": "Winter Festival",
+  "Quando:": "When:",
+  "começou em 21/12 às 00:00 UTC (21h do dia 20 em Brasília). Os resultados da Caçada saem no dia 14, quando a Caçada e a Cozinha fecham.": "started on Dec 21 at 00:00 UTC (9 PM on the 20th in Brasília). Hunt results come on day 14, when the Hunt and the Kitchen close.",
+  "Caçada:": "Hunt:",
+  "cada rodada gasta uma tentativa e dura 90 segundos. Gaste todas antes do fim, porque as sobras podem se perder.": "each round uses one attempt and lasts 90 seconds. Spend them all before the end, because leftovers may be lost.",
+  "Banquete da Aliança:": "Alliance Banquet:",
+  "precisa estar em uma aliança. Cozinhe pratos (1.000 pontos de ingredientes cada) e resgate as recompensas do banquete todo dia.": "you must be in an alliance. Cook dishes (1,000 ingredient points each) and claim the banquet rewards every day.",
+  "Roleta de Inverno:": "Winter Wheel:",
+  "faça login todo dia para ganhar Sinos e girar a roleta. Ela dá Vales de Inverno para a loja.": "log in every day to earn Bells and spin the wheel. It gives Winter Vouchers for the shop.",
+  "Loja de Inverno:": "Winter Shop:",
+  "tem uma skin de castelo e um efeito de castelo de Natal. Os preços ainda não foram confirmados.": "has a castle skin and a Christmas castle effect. Prices are not confirmed yet.",
+  "Informações de guias de fãs (17/12/2026) e da tela do evento. Quantidades e preços ainda não são conhecidos. Confirme no jogo.": "Information from fan guides (Dec 17, 2026) and the event screen. Amounts and prices are not known yet. Confirm in the game.",
+  "Festival de Inverno (evento atual)": "Winter Festival (current event)",
+  "Evento atual": "Current event",
+  "Caçada, banquete e roleta": "Hunt, banquet and wheel",
+  "O dia do jogo muda às 00:00 UTC, que são 21h em Brasília.": "The game day changes at 00:00 UTC, which is 9 PM in Brasília."
 };
 
     const UI = {
@@ -1490,7 +1520,7 @@
       const tipsEl = document.getElementById("daily-tips-list");
       tipsEl.innerHTML = (state.dicasDiarias || []).map(d => `<li style="margin-bottom:6px;">${escapeHTML(d)}</li>`).join("");
 
-      const jsDay = new Date().getDay();
+      const jsDay = new Date().getUTCDay(); // o dia do jogo vira às 00:00 UTC
       const cal = state.calendario;
       const todayItem = cal.find(c => c.diaIdx === jsDay);
 
